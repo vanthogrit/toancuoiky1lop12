@@ -413,6 +413,22 @@ var EXAMS = [{"code":217,"level":"Loạt chuẩn 318 · Đề 1 — Ngang đề 
 var OXYZ = null;;
 </script>
 <script>
+
+/* Typeset: phan so xep chong + mui ten vecto tren chu */
+(function(){
+  function ts(s){
+    if(s.indexOf('<svg')>=0||s.indexOf('<table')>=0) return s;
+    s=s.replace(/\(([^()]{1,80})\)\/\(([^()]{1,60})\)/g,'<span class="frac"><span class="num">$1</span><span class="den">$2</span></span>');
+    s=s.replace(/(?<![\w/])(−?\d+|√\d+|[a-z])\/(\d+|[a-z])(?![\w/])/g,'<span class="frac"><span class="num">$1</span><span class="den">$2</span></span>');
+    s=s.replace(/([A-Z][A-Z′']?|[a-z])→(?![0-9a-zA-Z+−∞])/g,'<span class="vec"><i>→</i>$1</span>');
+    return s;
+  }
+  function walk(o){
+    if(Array.isArray(o)){ for(var i=0;i<o.length;i++){ if(typeof o[i]==='string') o[i]=ts(o[i]); else walk(o[i]); } }
+    else if(o&&typeof o==='object'){ for(var k in o){ if(typeof o[k]==='string') o[k]=ts(o[k]); else walk(o[k]); } }
+  }
+  walk(EXAMS); if(typeof OXYZ!=='undefined'&&OXYZ) walk(OXYZ);
+})();
 var letters=["A","B","C","D"];
 /* Chủ đề theo vị trí câu trong ma trận: idx 0-based */
 function topicOf(part, idx){
