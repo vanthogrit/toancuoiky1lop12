@@ -1,0 +1,891 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<script>(function(){try{var t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<link rel="icon" href="data:," />
+<title>Bộ 4 đề chuẩn 318 · Luyện Cuối kì I Toán 12 (217–220)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#edf1f5; --surface:#ffffff; --surface2:#f2f5f8; --ink:#1b2530; --muted:#5f7082;
+  --line:#dbe2ea; --line2:#c3cfdb;
+  --red:#dc2626; --red-dark:#b91c1c; --red-soft:#fdeeee;
+  --green:#16a34a; --green-dark:#15803d; --green-soft:#e7f7ee;
+  --amber:#d97706; --amber-soft:#fdf3e0;
+  --blue:#2563eb; --blue-soft:#e8effd;
+  --badge:#39424f;
+  --paper:#f7f2e7; --paper-ink:#1b2530; --paper-head:#ece3d0; --paper-line:#cfc3ab;
+  --shadow:0 10px 30px rgba(21,38,56,.08);
+  --radius:16px;
+}
+/* Chế độ tối: xám–nâu ấm, không đen tuyền — chữ và khung vẫn tách nền rõ.
+   Hình vẽ luôn nằm trên tấm giấy sáng riêng (xem .fig / .figcard bên dưới). */
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#292420; --surface:#362f28; --surface2:#413931; --ink:#f2ead9; --muted:#c8b89f;
+  --line:#594b3b; --line2:#77664f;
+  --red:#d84f45; --red-dark:#f2a49c; --red-soft:#4c2d27;
+  --green:#43c07a; --green-dark:#8fe3b0; --green-soft:#2b4232;
+  --amber:#f0b84f; --amber-soft:#4a3a1e;
+  --blue:#8fb8f5; --blue-soft:#37435c;
+  --badge:#77644c;
+  --paper:#e9e3d6; --paper-ink:#171310; --paper-head:#ddd2bd; --paper-line:#b7ab90;
+  --shadow:0 10px 30px rgba(0,0,0,.42);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.65;font-size:16px}
+a{color:var(--red-dark)}
+.mono{font-family:"IBM Plex Mono",monospace}
+[hidden]{display:none !important}
+button{font-family:inherit}
+sup,sub{font-size:.72em}
+
+/* ================= MÀN HÌNH CHỌN ĐỀ ================= */
+.wrap{max-width:920px;margin:0 auto;padding:20px 16px 64px}
+.top{padding:28px 0 8px}
+.top h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:0 0 8px;font-weight:800;letter-spacing:-.02em}
+.top .sub{color:var(--muted);font-size:15px;margin:0}
+.meta-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.pill{display:inline-flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600}
+.pill strong{font-family:"IBM Plex Mono",monospace}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:16px 0;box-shadow:var(--shadow)}
+.card h2{margin:0 0 4px;font-size:17px}
+.card p.lead{margin:0 0 14px;color:var(--muted);font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+th{background:var(--surface2);font-weight:700}
+td.num,th.num{text-align:right;font-family:"IBM Plex Mono",monospace;white-space:nowrap}
+.note{font-size:13.5px;color:var(--muted);margin-top:12px}
+.note b{color:var(--ink)}
+
+.pick-grid{display:grid;gap:12px;margin:16px 0}
+@media(min-width:640px){.pick-grid{grid-template-columns:1fr 1fr}}
+.pick{display:flex;gap:14px;align-items:flex-start;text-align:left;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;cursor:pointer;font:inherit;color:inherit;min-height:44px;box-shadow:var(--shadow);transition:border-color .15s,transform .1s}
+.pick:hover{border-color:var(--red)}
+.pick:active{transform:scale(.99)}
+.pick-code{font-family:"IBM Plex Mono",monospace;font-size:30px;font-weight:700;line-height:1;color:var(--red-dark);flex-shrink:0}
+.pick-info{flex:1;min-width:0}
+.chip-level{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.07em;background:var(--red-soft);color:var(--red-dark);border-radius:999px;padding:2px 9px;margin-bottom:5px;text-transform:uppercase}
+.pick-level{font-weight:700;font-size:15px;display:block}
+.pick-meta{color:var(--muted);font-size:13px;display:block;margin-top:2px}
+.diff{display:flex;gap:3px;margin-top:8px}
+.diff i{flex:1 1 0;min-width:5px;height:6px;border-radius:999px;background:var(--line)}
+.pick-code.cd{font-size:19px;line-height:1.3;padding-top:5px}
+.diff i.on{background:var(--red)}
+.pick-go{font-weight:800;color:var(--red-dark);font-size:14px;white-space:nowrap;padding-top:4px}
+/* Điểm đã lưu (localStorage) trên thẻ đề + dòng tổng quan */
+.pick-score{display:block;margin-top:9px;padding:8px 10px;background:var(--green-soft);border-radius:9px;font-size:12.5px;line-height:1.55;color:var(--ink)}
+.pick-score .ps-line{display:flex;flex-wrap:wrap;gap:4px 14px}
+.pick-score b{font-family:"IBM Plex Mono",monospace;font-weight:700}
+.pick-score .ps-lab{color:var(--muted);font-weight:600}
+.pick-score .ps-when{color:var(--muted)}
+.score-summary{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--green);border-radius:12px;padding:12px 16px;margin:12px 0 2px;font-size:14px;box-shadow:var(--shadow)}
+.score-summary b{font-family:"IBM Plex Mono",monospace}
+.score-summary .ss-lab{color:var(--muted);font-weight:600;font-size:13px}
+.saved-note{color:var(--green-dark);font-weight:600}
+.footer-note{margin-top:28px;padding:16px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);font-size:13.5px;color:var(--muted)}
+.footer-note b{color:var(--ink)}
+
+/* ================= THANH TRÊN (STICKY) ================= */
+.topbar{position:sticky;top:0;z-index:40;background:var(--surface);border-bottom:1px solid var(--line);box-shadow:0 4px 18px rgba(21,38,56,.05)}
+.topbar-in{max-width:1080px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px;justify-content:space-between}
+.tb-left{display:flex;align-items:center;gap:12px;min-width:0}
+.tb-back{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;width:40px;height:40px;flex-shrink:0;cursor:pointer;display:grid;place-items:center}
+.tb-back:hover{border-color:var(--line2)}
+.tb-back svg{width:18px;height:18px}
+.tb-title{font-weight:800;font-size:17px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb-sub{color:var(--muted);font-size:12.5px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb-right{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.timer-chip{display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:999px;padding:8px 14px;font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:15px;cursor:pointer;min-height:40px}
+.timer-chip svg{width:16px;height:16px;flex-shrink:0}
+.timer-chip.warn{border-color:var(--red);color:var(--red-dark);background:var(--red-soft)}
+.timer-chip.paused{border-style:dashed;color:var(--muted)}
+.btn-submit{appearance:none;border:none;background:var(--red);color:#fff;border-radius:11px;padding:11px 20px;font-weight:800;font-size:14.5px;cursor:pointer;min-height:42px;box-shadow:0 6px 16px rgba(220,38,38,.28)}
+/* Nút gạt sáng / tối thủ công */
+.theme-toggle{appearance:none;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:999px;width:40px;height:40px;flex-shrink:0;cursor:pointer;display:grid;place-items:center;padding:0}
+.theme-toggle:hover{border-color:var(--line2)}
+.theme-toggle svg{width:18px;height:18px}
+.theme-toggle .icon-sun{display:none}
+html[data-theme="dark"] .theme-toggle .icon-sun{display:block}
+html[data-theme="dark"] .theme-toggle .icon-moon{display:none}
+.home-tools{display:flex;justify-content:flex-end;margin-bottom:6px}
+.btn-submit:active{transform:scale(.98)}
+.btn-result{appearance:none;border:1.5px solid var(--green);background:var(--green-soft);color:var(--green-dark);border-radius:11px;padding:10px 18px;font-weight:800;font-size:14.5px;cursor:pointer;min-height:42px}
+
+/* ================= SÂN KHẤU CÂU HỎI ================= */
+.stage{max-width:880px;margin:0 auto;padding:26px 16px 36px}
+.qcard{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px 28px;box-shadow:var(--shadow)}
+.q-top{display:flex;align-items:center;gap:11px;flex-wrap:wrap;margin-bottom:18px}
+.q-badge{width:34px;height:34px;border-radius:9px;background:var(--badge);color:#fff;font-weight:800;font-size:15px;display:grid;place-items:center;flex-shrink:0;transition:background .2s}
+.q-badge.done{background:var(--green)}
+.q-badge.ok{background:var(--green)}
+.q-badge.no{background:var(--red)}
+.q-badge.part{background:var(--amber)}
+.q-label{font-weight:800;font-size:13.5px;letter-spacing:.09em}
+.tag{font-size:11.5px;font-weight:700;letter-spacing:.02em;padding:3px 9px;border-radius:999px;background:var(--surface2);border:1px solid var(--line);color:var(--muted)}
+.tag.topic-ham{background:var(--green-soft);color:var(--green-dark);border-color:transparent}
+.tag.topic-vec{background:var(--blue-soft);color:var(--blue);border-color:transparent}
+.tag.topic-tk{background:var(--amber-soft);color:var(--amber);border-color:transparent}
+.q-status{display:none;margin-left:auto;font-weight:800;font-size:12px;letter-spacing:.06em;padding:6px 12px;border-radius:999px;white-space:nowrap}
+.q-status.show{display:inline-block}
+.q-status.ok{background:var(--green-soft);color:var(--green-dark)}
+.q-status.no{background:var(--red-soft);color:var(--red-dark)}
+.q-status.part{background:var(--amber-soft);color:var(--amber)}
+.q-body{font-size:17px;line-height:1.7}
+.q-body p{margin:6px 0}
+.q-text{margin:6px 0}
+
+/* Bảng số liệu + hình vẽ: thẻ viền đứt nét như khung hình trong video */
+.fig{margin:14px 0;padding:16px 10px;background:var(--paper);color:var(--paper-ink);border:1.5px dashed var(--line2);border-radius:14px;text-align:center}
+.fig svg{display:inline-block;vertical-align:middle;max-width:100%;height:auto}
+.fig svg text{fill:currentColor}
+.q-body svg{max-width:100%;height:auto}
+.figcard{margin:14px 0;padding:14px 12px;background:var(--paper);color:var(--paper-ink);border:1.5px dashed var(--line2);border-radius:14px;overflow-x:auto}
+.figcard svg text{fill:currentColor}
+.figcard table{margin:0 !important}
+.q-body table.data{margin:12px 0;font-size:13.5px}
+.q-body table.data td,.q-body table.data th{text-align:center}
+.q-body table.data th{text-align:left;white-space:nowrap}
+.q-body .tblwrap{overflow-x:auto}
+
+/* Bảng biến thiên / bảng xét dấu kiểu SGK — giữ nguyên từ bản trước:
+   rộng 100%, chỉ kẻ ngang giữa các hàng + một vạch dọc sau cột nhãn. */
+.q-body table.bbt{table-layout:fixed;width:100%;border:1.2px solid var(--ink);margin:12px 0;background:var(--surface)}
+.q-body table.bbt td{border:none;border-bottom:1px solid var(--ink);text-align:center;vertical-align:middle;overflow:hidden}
+.q-body table.bbt tr:last-child td{border-bottom:none}
+.q-body table.bbt td:first-child{border-right:1.2px solid var(--ink)}
+/* Bảng nằm trong khung giấy: đầu bảng dùng tông giấy đậm hơn một nấc;
+   ở chế độ tối ép BBT về nền giấy + mực tối để nét kẻ luôn đọc rõ như in trên giấy. */
+.figcard table.data th{background:var(--paper-head)}
+html[data-theme="dark"] .figcard table.bbt{background:transparent;border-color:var(--paper-ink);color:var(--paper-ink)}
+html[data-theme="dark"] .figcard table.bbt td{border-bottom-color:var(--paper-ink)}
+html[data-theme="dark"] .figcard table.bbt td:first-child{border-right-color:var(--paper-ink)}
+html[data-theme="dark"] .figcard table.data th,html[data-theme="dark"] .figcard table.data td{border-color:var(--paper-line)}
+
+/* Toán kiểu LaTeX: phân số xếp tầng + vectơ có mũi tên trên đầu.
+   Áp toàn cục để hiển thị đúng trong câu hỏi, thẻ phương án,
+   hàng Đúng/Sai và lời giải. */
+.frac{display:inline-block;text-align:center;vertical-align:middle;line-height:1.12;margin:0 1px;font-size:.86em}
+.frac .num{display:block;border-bottom:1.5px solid currentColor;padding:0 3px}
+.frac .den{display:block;padding:0 3px}
+.vec{display:inline-block;text-align:center;line-height:1;white-space:nowrap}
+.vec i{display:block;font-style:normal;font-size:.74em;line-height:.85;height:.62em}
+
+/* Phần I — thẻ phương án */
+.opts2{display:grid;gap:10px;margin-top:20px}
+.opt2{position:relative;display:flex;gap:14px;align-items:flex-start;border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;cursor:pointer;background:var(--surface);transition:border-color .15s,background .15s,opacity .15s;min-height:52px}
+.opt2:hover{border-color:var(--line2)}
+.opt2 input{position:absolute;opacity:0;pointer-events:none}
+.opt-badge{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line2);background:var(--surface2);color:var(--muted);display:grid;place-items:center;font-weight:800;font-size:14px;flex-shrink:0;transition:background .15s,color .15s,border-color .15s}
+.opt-text{padding-top:3px;font-size:16px}
+.opt2.sel{border-color:var(--green);background:var(--green-soft)}
+.opt2.sel .opt-badge{background:var(--green);border-color:var(--green);color:#fff}
+.opt2.is-correct{border-color:var(--green);background:var(--green-soft)}
+.opt2.is-correct .opt-badge{background:var(--green);border-color:var(--green);color:#fff}
+.opt2.is-missed{border-color:var(--green);background:var(--green-soft)}
+.opt2.is-missed .opt-badge{background:var(--green);border-color:var(--green);color:#fff}
+.opt2.is-wrong{border-color:var(--red);background:var(--red-soft)}
+.opt2.is-wrong .opt-badge{background:var(--red);border-color:var(--red);color:#fff}
+.opt2.dim{opacity:.45}
+
+/* Phần II — hàng phát biểu + cụm gạt ĐÚNG | SAI */
+.ds-head{display:flex;justify-content:flex-end;margin-top:6px}
+.ds-cols{display:flex;width:176px;flex-shrink:0}
+.ds-cols span{flex:1;text-align:center;font-size:11.5px;font-weight:800;letter-spacing:.08em;color:var(--muted)}
+.ds-row{display:flex;gap:18px;align-items:flex-start;padding:15px 0;border-top:1px solid var(--line)}
+.ds-text{flex:1;margin:0;font-size:16px;line-height:1.65;padding-top:8px}
+.seg{display:flex;width:176px;flex-shrink:0;border:1.5px solid var(--line);border-radius:11px;overflow:hidden;background:var(--surface2)}
+.seg-btn{position:relative;flex:1;text-align:center;padding:10px 0;font-weight:700;font-size:14.5px;cursor:pointer;user-select:none;transition:background .15s,color .15s}
+.seg-btn input{position:absolute;opacity:0;pointer-events:none}
+.seg-btn + .seg-btn{border-left:1.5px solid var(--line)}
+.seg-btn.sel{background:var(--badge);color:#fff}
+.seg-btn.is-correct{background:var(--green);color:#fff}
+.seg-btn.is-wrong{background:var(--red);color:#fff}
+
+/* Phần III — ô nhập đáp án lớn */
+.tln-wrap{margin-top:20px}
+.tln-wrap input[type=text]{width:100%;max-width:460px;padding:15px 18px;border:1.5px solid var(--line);border-radius:12px;font-size:19px;font-weight:600;font-family:inherit;background:var(--surface);color:var(--ink);min-height:56px;outline:none;transition:border-color .15s,box-shadow .15s}
+.tln-wrap input[type=text]:focus{border-color:var(--green);box-shadow:0 0 0 3px var(--green-soft)}
+.tln-wrap input.correct{border-color:var(--green);background:var(--green-soft)}
+.tln-wrap input.wrong{border-color:var(--red);background:var(--red-soft)}
+.tln-hint{color:var(--muted);font-size:13px;margin-top:8px}
+
+/* Lời giải — chỉ hiện sau khi nộp */
+.solution{display:none;margin-top:16px;border-top:1px dashed var(--line);padding-top:13px;font-size:15px;line-height:1.65}
+.solution.show{display:block}
+.solution .ans{font-weight:800;color:var(--green-dark)}
+.solution .expl{color:var(--muted)}
+.ds-solution{margin:2px 0 6px;border-top:none;padding-top:2px}
+
+/* ================= THANH ĐIỀU HƯỚNG DƯỚI (STICKY) ================= */
+.bottombar{position:sticky;bottom:0;z-index:40;background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(21,38,56,.07)}
+.bottombar-in{max-width:1080px;margin:0 auto;padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between}
+.ptabs{display:flex;gap:6px;order:1}
+.ptab{appearance:none;border:none;background:transparent;color:var(--ink);padding:6px 10px;cursor:pointer;text-align:left;border-radius:10px;min-width:104px}
+.ptab:hover{background:var(--surface2)}
+.ptab .pt-label{font-weight:700;font-size:14px;display:block;line-height:1.3}
+.ptab .pt-count{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--muted)}
+.ptab.active .pt-label{color:var(--red-dark)}
+.pt-bar{height:4px;background:var(--line);border-radius:999px;margin-top:5px;overflow:hidden}
+.pt-bar i{display:block;height:100%;background:var(--green);border-radius:999px;transition:width .25s}
+.ptab.active .pt-bar i{background:var(--red)}
+.pills{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;flex:1 1 auto;order:2}
+.pill-q{width:34px;height:34px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;font-size:14px;cursor:pointer;display:grid;place-items:center;padding:0;transition:background .15s,border-color .15s}
+.pill-q:hover{border-color:var(--line2)}
+.pill-q.cur{border-color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.pill-q.done{background:var(--green);border-color:var(--green);color:#fff}
+.pill-q.ok{background:var(--green);border-color:var(--green);color:#fff}
+.pill-q.no{background:var(--red);border-color:var(--red);color:#fff}
+.pill-q.part{background:var(--amber);border-color:var(--amber);color:#fff}
+.navbtns{display:flex;gap:8px;order:3}
+.btn-prev{appearance:none;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:11px;padding:11px 16px;font-weight:700;font-size:14.5px;cursor:pointer;min-height:44px}
+.btn-prev:disabled{opacity:.4;cursor:not-allowed}
+.btn-next{appearance:none;border:none;background:var(--red);color:#fff;border-radius:11px;padding:12px 22px;font-weight:800;font-size:15px;cursor:pointer;min-height:44px;box-shadow:0 6px 16px rgba(220,38,38,.28)}
+.btn-next:active,.btn-prev:active{transform:scale(.98)}
+
+/* ================= MÀN HÌNH KẾT QUẢ ================= */
+.result-wrap{max-width:880px;margin:0 auto;padding:28px 16px 64px}
+.score-big{font-family:"IBM Plex Mono",monospace;font-size:52px;font-weight:700;line-height:1}
+.score-grid{display:grid;gap:10px;margin-top:14px}
+@media(min-width:640px){.score-grid{grid-template-columns:repeat(3,1fr)}}
+.score-box{background:var(--surface2);border-radius:12px;padding:14px}
+.score-box b{font-size:13px;color:var(--muted);display:block;font-weight:600}
+.score-box span{font-family:"IBM Plex Mono",monospace;font-size:22px;font-weight:700}
+.bar{height:8px;background:var(--line);border-radius:999px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--green);border-radius:999px}
+.result-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.btn-review{appearance:none;border:none;background:var(--red);color:#fff;border-radius:11px;padding:13px 24px;font-weight:800;font-size:15px;cursor:pointer;min-height:48px;box-shadow:0 6px 16px rgba(220,38,38,.28)}
+.btn-ghost{appearance:none;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:11px;padding:12px 20px;font-weight:700;font-size:15px;cursor:pointer;min-height:48px}
+
+@media(max-width:720px){
+  .qcard{padding:20px 16px}
+  .q-body{font-size:16px}
+  .bottombar-in{flex-direction:column;align-items:stretch;gap:8px}
+  .ptabs{justify-content:space-between}
+  .ptab{flex:1;min-width:0}
+  .pills{justify-content:flex-start}
+  .navbtns{justify-content:space-between}
+  .btn-prev,.btn-next{flex:1}
+  .ds-head{display:none}
+  .ds-row{flex-direction:column;gap:10px}
+  .seg{align-self:flex-end}
+  .tb-sub{display:none}
+  .btn-submit{padding:11px 14px}
+}
+@media(max-width:480px){
+  th,td{padding:7px 6px;font-size:12.5px}
+  td.num,th.num{white-space:normal}
+  .q-body table.data td,.q-body table.data th{padding:6px 5px;font-size:12px}
+}
+@media print{
+  .topbar,.bottombar,.result-actions,.no-print{display:none !important}
+  body{background:#fff}
+  .qcard{box-shadow:none;border:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ MÀN HÌNH CHỌN ĐỀ ============ -->
+<div class="wrap" id="homeWrap">
+<div id="homeView">
+<header class="top">
+  <div class="home-tools"><button class="theme-toggle" type="button" aria-label="Chuyển chế độ sáng / tối" title="Chuyển chế độ sáng / tối"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div>
+  <h1>Bộ 4 đề chuẩn 318 — Cuối kì I Toán 12</h1>
+  <p class="sub">Mã đề 217–220 · dựng theo khung đề thật Sở Lạng Sơn mã 318 · độ khó tăng dần từ ngang đề thật đến vận dụng cao</p>
+  <div class="meta-row">
+    <span class="pill">Phần I — Trắc nghiệm <strong>3,0đ</strong></span>
+    <span class="pill">Phần II — Đúng/Sai <strong>4,0đ</strong></span>
+    <span class="pill">Phần III — Trả lời ngắn <strong>3,0đ</strong></span>
+  </div>
+</header>
+
+<section class="card" aria-label="Khung đề chuẩn 318">
+  <h2>Khung đề chuẩn 318</h2>
+  <p class="lead">Cả 4 đề dùng chung khung vị trí câu của đề thật Cuối kì I Sở Lạng Sơn mã 318 (2025–2026): Phần I 12 câu trắc nghiệm, Phần II 4 câu Đúng/Sai, Phần III 6 câu trả lời ngắn — toàn bộ bài toán đều là dạng mới, độ khó tăng dần từ đề 217 (ngang đề thật) tới đề 220 (đỉnh vận dụng cao).</p>
+  <p class="note"><b>Cách đi:</b> làm lần lượt từ 217 lên 220. <b>Chấm Phần II theo quy ước Sở:</b> đúng 1 ý = 0,1đ · 2 ý = 0,25đ · 3 ý = 0,5đ · 4 ý = 1,0đ.</p>
+</section>
+
+<h2 style="font-size:20px;margin:28px 0 4px">Chọn đề để làm</h2>
+<p style="color:var(--muted);font-size:14px;margin:0 0 6px">Mỗi đề độc lập: vào đề nào làm đề đó, nộp xong quay lại chọn đề khác. Làm bài theo kiểu từng câu một — bấm số câu ở thanh dưới để nhảy nhanh. Đáp án chỉ hiện sau khi nộp bài.</p>
+<div class="score-summary" id="scoreSummary" hidden></div>
+<div class="pick-grid" id="pickGrid"></div>
+
+<h2 style="font-size:20px;margin:30px 0 4px">Chuyên đề riêng</h2>
+<p style="color:var(--muted);font-size:14px;margin:0 0 6px">Một bộ luyện chuyên sâu chỉ về vectơ và hệ tọa độ trong không gian (Bài 6–8): 20 câu trắc nghiệm, 2 câu Đúng/Sai, 6 câu trả lời ngắn — làm trong 60 phút, chấm theo cơ cấu riêng Phần I 5đ · Phần II 2đ · Phần III 3đ, tổng 10 điểm.</p>
+<div class="pick-grid" id="specialGrid" style="grid-template-columns:1fr"></div>
+
+<div class="footer-note">
+  <b>Lưu ý:</b> Bộ đề luyện dựng theo ma trận Cuối kì I 2026–2027 — không phải đề chính thức. Mọi đáp án đã được tính kiểm chứng độc lập trước khi giao.
+</div>
+</div>
+</div>
+
+<!-- ============ MÀN HÌNH LÀM BÀI ============ -->
+<div id="examView" hidden>
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="tb-left">
+      <button class="tb-back" id="backBtn" type="button" aria-label="Chọn đề khác" title="Chọn đề khác">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <div style="min-width:0">
+        <div class="tb-title" id="examTitle">Đề 201</div>
+        <div class="tb-sub" id="examLevel"></div>
+      </div>
+    </div>
+    <div class="tb-right">
+      <button class="theme-toggle" type="button" aria-label="Chuyển chế độ sáng / tối" title="Chuyển chế độ sáng / tối"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+      <button class="timer-chip" id="timerChip" type="button" title="Bấm để tạm dừng / chạy tiếp đồng hồ" aria-label="Đồng hồ đếm ngược, bấm để tạm dừng hoặc chạy tiếp">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9 2.5h6"/></svg>
+        <span id="timerDisplay">90:00s</span>
+      </button>
+      <button class="btn-result" id="resultBtnTop" type="button" hidden>Xem kết quả</button>
+      <button class="btn-submit" id="submitBtnTop" type="button">Nộp bài</button>
+    </div>
+  </div>
+</header>
+
+<main class="stage" id="stage">
+<form id="examForm" novalidate>
+<div id="part1"></div>
+<div id="part2"></div>
+<div id="part3"></div>
+</form>
+</main>
+
+<nav class="bottombar" aria-label="Điều hướng câu hỏi">
+  <div class="bottombar-in">
+    <div class="ptabs" id="partTabs">
+      <button class="ptab" type="button" data-part="tn"><span class="pt-label">Phần 1</span> <span class="pt-count" id="cnt-tn">0/12</span><span class="pt-bar"><i id="bar-tn" style="width:0%"></i></span></button>
+      <button class="ptab" type="button" data-part="ds"><span class="pt-label">Phần 2</span> <span class="pt-count" id="cnt-ds">0/16</span><span class="pt-bar"><i id="bar-ds" style="width:0%"></i></span></button>
+      <button class="ptab" type="button" data-part="tln"><span class="pt-label">Phần 3</span> <span class="pt-count" id="cnt-tln">0/6</span><span class="pt-bar"><i id="bar-tln" style="width:0%"></i></span></button>
+    </div>
+    <div class="pills" id="pillRow" role="navigation" aria-label="Danh sách câu của phần hiện tại"></div>
+    <div class="navbtns">
+      <button class="btn-prev" id="prevBtn" type="button">← Câu trước</button>
+      <button class="btn-next" id="nextBtn" type="button">Câu tiếp →</button>
+    </div>
+  </div>
+</nav>
+</div>
+
+<!-- ============ MÀN HÌNH KẾT QUẢ ============ -->
+<div id="resultView" hidden>
+<div class="result-wrap">
+<div class="home-tools"><button class="theme-toggle" type="button" aria-label="Chuyển chế độ sáng / tối" title="Chuyển chế độ sáng / tối"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div>
+<section class="card" aria-live="polite" style="margin-top:4px">
+  <h2 style="font-size:20px">Kết quả của bạn</h2>
+  <div style="display:flex;gap:16px;align-items:baseline;flex-wrap:wrap;margin-top:8px">
+    <div class="score-big"><span id="totalScore">0</span><span style="font-size:22px;color:var(--muted)"> / 10</span></div>
+    <div id="verdict" style="font-weight:700"></div>
+  </div>
+  <div class="score-grid" id="topicGrid">
+    <div class="score-box"><b>Hàm số</b><span id="scoreHam">0 / 4,75</span><div class="bar"><i id="barHam" style="width:0%"></i></div></div>
+    <div class="score-box"><b>Vectơ &amp; Oxyz</b><span id="scoreVec">0 / 3,75</span><div class="bar"><i id="barVec" style="width:0%"></i></div></div>
+    <div class="score-box"><b>Thống kê</b><span id="scoreTk">0 / 1,50</span><div class="bar"><i id="barTk" style="width:0%"></i></div></div>
+  </div>
+  <div class="score-grid" id="partGrid" style="margin-top:10px">
+    <div class="score-box"><b>Phần I — Trắc nghiệm</b><span id="scoreP1">0 / 3,0</span></div>
+    <div class="score-box"><b>Phần II — Đúng/Sai</b><span id="scoreP2">0 / 4,0</span></div>
+    <div class="score-box"><b>Phần III — Trả lời ngắn</b><span id="scoreP3">0 / 3,0</span></div>
+  </div>
+  <p class="note">Bấm “Xem lại bài” để duyệt từng câu: đáp án đúng tô xanh, lựa chọn sai tô đỏ, kèm lời giải dưới mỗi câu.</p>
+  <p class="note saved-note" id="savedNote" hidden>Đã lưu điểm — xem ở trang chính (màn hình chọn đề): mỗi thẻ đề hiện điểm gần nhất, điểm cao nhất và số lần đã làm.</p>
+  <div class="result-actions">
+    <button class="btn-review" id="reviewBtn" type="button">Xem lại bài</button>
+    <button class="btn-ghost" id="homeBtn" type="button">Chọn đề khác</button>
+  </div>
+</section>
+</div>
+</div>
+
+<script>
+var EXAMS = [{"code":217,"level":"Loạt chuẩn 318 · Đề 1 — Ngang đề 318","tn":[{"type":"tn","q":"Trong không gian Oxyz, cho hai điểm A(3; −2; 5) và B(−1; 4; 1). Trung điểm I của đoạn thẳng AB có tọa độ là","correct":"(1; 1; 3)","dist":["(1; −1; 3)","(2; 1; 3)","(1; 1; 6)"],"sol":"I = ((3 + (−1))/2; (−2 + 4)/2; (5 + 1)/2) = (1; 1; 3).","tag":"Oxyz — trung điểm đoạn thẳng","opts":["(1; −1; 3)","(2; 1; 3)","(1; 1; 3)","(1; 1; 6)"],"ans":2},{"type":"tn","q":"Trong không gian Oxyz, cho a→ = (1; 2; −2), b→ = (2; −1; 2). Độ dài của vectơ v→ = 2a→ − b→ bằng","correct":"√61","dist":["√41","9","√77"],"sol":"v→ = 2(1; 2; −2) − (2; −1; 2) = (0; 5; −6), nên |v→| = √(0² + 5² + (−6)²) = √61.","tag":"Oxyz — độ dài vectơ tổ hợp","opts":["√61","√41","9","√77"],"ans":0},{"type":"tn","q":"Cho hàm số f(x) thỏa mãn lim (x→−∞) f(x) = 2 và lim (x→+∞) f(x) = −3. Khẳng định nào sau đây đúng?","correct":"Đồ thị hàm số có hai tiệm cận ngang là y = 2 và y = −3","dist":["Đồ thị hàm số có một tiệm cận ngang là y = 2 và một tiệm cận đứng là x = −3","Đồ thị hàm số có hai tiệm cận đứng là x = 2 và x = −3","Đồ thị hàm số có một tiệm cận đứng là x = 2 và một tiệm cận ngang là y = −3"],"sol":"Giới hạn của hàm số tại vô cực cho tiệm cận ngang: lim (x→−∞) f(x) = 2 cho tiệm cận ngang y = 2, lim (x→+∞) f(x) = −3 cho tiệm cận ngang y = −3. Không có dữ kiện về tiệm cận đứng.","tag":"Tiệm cận từ giới hạn","opts":["Đồ thị hàm số có một tiệm cận ngang là y = 2 và một tiệm cận đứng là x = −3","Đồ thị hàm số có hai tiệm cận đứng là x = 2 và x = −3","Đồ thị hàm số có một tiệm cận đứng là x = 2 và một tiệm cận ngang là y = −3","Đồ thị hàm số có hai tiệm cận ngang là y = 2 và y = −3"],"ans":3},{"type":"tn","q":"Cho hàm số f(x) có bảng xét dấu của f′(x) như sau:<table class=\"data bbt\"><colgroup><col style=\"width:9.00%\"/><col style=\"width:6.00%\"/><col style=\"width:15.25%\"/><col style=\"width:6.00%\"/><col style=\"width:15.25%\"/><col style=\"width:6.00%\"/><col style=\"width:15.25%\"/><col style=\"width:6.00%\"/><col style=\"width:15.25%\"/><col style=\"width:6.00%\"/></colgroup><tr><td><i>x</i></td><td>−∞</td><td></td><td>−1</td><td></td><td>2</td><td></td><td>5</td><td></td><td>+∞</td></tr><tr><td><i>f′(x)</i></td><td></td><td>−</td><td>0</td><td>+</td><td>0</td><td>−</td><td>0</td><td>−</td><td></td></tr></table>Số điểm cực trị của hàm số đã cho là","correct":"2","dist":["1","3","4"],"sol":"f′ đổi dấu tại x = −1 (− sang +) và tại x = 2 (+ sang −), còn tại x = 5 thì f′ không đổi dấu (vẫn âm hai phía). Vậy hàm số có 2 điểm cực trị.","tag":"Cực trị từ bảng xét dấu đạo hàm","opts":["1","2","3","4"],"ans":1},{"type":"tn","q":"Trong không gian Oxyz, hình chiếu vuông góc của điểm M(3; −4; 2) trên mặt phẳng (Oxz) là điểm","correct":"(3; 0; 2)","dist":["(3; −4; 0)","(0; −4; 2)","(3; 0; 0)"],"sol":"Chiếu vuông góc lên mặt phẳng (Oxz) thì giữ nguyên hoành độ và cao độ, tung độ bằng 0: hình chiếu là (3; 0; 2).","tag":"Oxyz — hình chiếu lên mặt phẳng tọa độ","opts":["(3; −4; 0)","(0; −4; 2)","(3; 0; 0)","(3; 0; 2)"],"ans":3},{"type":"tn","q":"Cho hình hộp ABCD.A′B′C′D′. Mệnh đề nào sau đây đúng?","correct":"AB→ + AD→ + AA′→ = AC′→","dist":["AB→ + AD→ = AC′→","AB→ + AA′→ = AC′→","AB→ + AD→ + AA′→ = A′C→"],"sol":"Theo quy tắc hình hộp: AB→ + AD→ + AA′→ = AC′→. Các phương án còn lại thiếu vectơ hoặc ngược hướng.","tag":"Quy tắc vectơ trong hình hộp","opts":["AB→ + AD→ = AC′→","AB→ + AA′→ = AC′→","AB→ + AD→ + AA′→ = AC′→","AB→ + AD→ + AA′→ = A′C→"],"ans":2},{"type":"tn","q":"Hàm số y = f(x) có bảng biến thiên như sau:<table class=\"data bbt\"><colgroup><col style=\"width:9.00%\"/><col style=\"width:6.00%\"/><col style=\"width:22.33%\"/><col style=\"width:6.00%\"/><col style=\"width:22.33%\"/><col style=\"width:6.00%\"/><col style=\"width:22.33%\"/><col style=\"width:6.00%\"/></colgroup><tr><td><i>x</i></td><td>−∞</td><td></td><td>0</td><td></td><td>2</td><td></td><td>+∞</td></tr><tr><td><i>f′(x)</i></td><td></td><td>−</td><td>0</td><td>+</td><td>0</td><td>−</td><td></td></tr><tr><td><i>f(x)</i></td><td>+∞</td><td>↘</td><td>−1</td><td>↗</td><td>3</td><td>↘</td><td>−∞</td></tr></table>Hàm số đã cho là","correct":"y = −x³ + 3x² − 1","dist":["y = x³ − 3x² − 1","y = −x³ + 3x² + 1","y = −x³ − 3x² − 1"],"sol":"Với y = −x³ + 3x² − 1: y′ = −3x(x − 2) có dấu khớp bảng (−, +, −) tại các điểm 0 và 2; f(0) = −1, f(2) = 3 và lim (x→−∞) y = +∞, lim (x→+∞) y = −∞. Phương án C sai vì f(0) = 1; phương án B sai hướng giới hạn; phương án D có đạo hàm triệt tiêu tại −2 và 0.","tag":"Nhận dạng hàm số từ bảng biến thiên","opts":["y = −x³ + 3x² − 1","y = x³ − 3x² − 1","y = −x³ + 3x² + 1","y = −x³ − 3x² − 1"],"ans":0},{"type":"tn","q":"Đồ thị của hàm số y = f(x) như hình vẽ dưới đây. Mệnh đề nào sau đây đúng?<div class=\"fig\"><svg width=\"300\" height=\"230\" viewBox=\"0 0 300 230\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"28\" y1=\"112.3\" x2=\"290\" y2=\"112.3\" stroke=\"#000\" stroke-width=\"1.2\"/><line x1=\"160.0\" y1=\"208\" x2=\"160.0\" y2=\"10\" stroke=\"#000\" stroke-width=\"1.2\"/><path d=\"M 290 112.3 l -7 -3.5 l 0 7 z\" fill=\"#000\"/><path d=\"M 160.0 10 l -3.5 7 l 7 0 z\" fill=\"#000\"/><text x=\"284\" y=\"106.3\" font-size=\"12.5\">x</text><text x=\"166.0\" y=\"18\" font-size=\"12.5\">y</text><text x=\"147.0\" y=\"127.3\" font-size=\"12.5\">O</text><line x1=\"106.4\" y1=\"48.2\" x2=\"106.4\" y2=\"112.3\" stroke=\"#000\" stroke-width=\"0.9\" stroke-dasharray=\"4 3\"/><line x1=\"106.4\" y1=\"48.2\" x2=\"160.0\" y2=\"48.2\" stroke=\"#000\" stroke-width=\"0.9\" stroke-dasharray=\"4 3\"/><circle cx=\"106.4\" cy=\"48.2\" r=\"2.8\" fill=\"#000\"/><text x=\"102.4\" y=\"128.3\" font-size=\"12.5\">−1</text><text x=\"165.0\" y=\"52.2\" font-size=\"12.5\">3</text><line x1=\"213.6\" y1=\"133.6\" x2=\"213.6\" y2=\"112.3\" stroke=\"#000\" stroke-width=\"0.9\" stroke-dasharray=\"4 3\"/><line x1=\"213.6\" y1=\"133.6\" x2=\"160.0\" y2=\"133.6\" stroke=\"#000\" stroke-width=\"0.9\" stroke-dasharray=\"4 3\"/><circle cx=\"213.6\" cy=\"133.6\" r=\"2.8\" fill=\"#000\"/><text x=\"209.6\" y=\"128.3\" font-size=\"12.5\">1</text><text x=\"165.0\" y=\"137.6\" font-size=\"12.5\">−1</text><polyline points=\"34.0,202.0 35.6,202.0 37.1,201.0 38.7,193.2 40.3,185.5 41.9,178.2 43.5,171.0 45.0,164.1 46.6,157.5 48.2,151.1 49.8,144.9 51.3,138.9 52.9,133.2 54.5,127.6 56.0,122.3 57.6,117.2 59.2,112.4 60.8,107.7 62.4,103.2 63.9,99.0 65.5,94.9 67.1,91.0 68.7,87.4 70.2,83.9 71.8,80.6 73.4,77.5 74.9,74.5 76.5,71.7 78.1,69.2 79.7,66.7 81.2,64.5 82.8,62.4 84.4,60.4 86.0,58.6 87.5,57.0 89.1,55.5 90.7,54.2 92.3,53.0 93.8,52.0 95.4,51.0 97.0,50.3 98.6,49.6 100.2,49.1 101.7,48.7 103.3,48.4 104.9,48.2 106.4,48.2 108.0,48.2 109.6,48.4 111.2,48.7 112.8,49.0 114.3,49.5 115.9,50.1 117.5,50.7 119.1,51.5 120.6,52.3 122.2,53.2 123.8,54.2 125.3,55.3 126.9,56.4 128.5,57.6 130.1,58.9 131.7,60.2 133.2,61.6 134.8,63.0 136.4,64.5 137.9,66.0 139.5,67.6 141.1,69.3 142.7,70.9 144.2,72.6 145.8,74.4 147.4,76.1 149.0,77.9 150.6,79.7 152.1,81.6 153.7,83.4 155.3,85.3 156.9,87.1 158.4,89.0 160.0,90.9 161.6,92.8 163.2,94.7 164.7,96.5 166.3,98.4 167.9,100.3 169.4,102.1 171.0,103.9 172.6,105.7 174.2,107.5 175.7,109.2 177.3,110.9 178.9,112.6 180.5,114.2 182.1,115.8 183.6,117.3 185.2,118.8 186.8,120.3 188.4,121.6 189.9,123.0 191.5,124.2 193.1,125.4 194.7,126.6 196.2,127.6 197.8,128.6 199.4,129.5 201.0,130.3 202.5,131.1 204.1,131.7 205.7,132.3 207.2,132.8 208.8,133.1 210.4,133.4 212.0,133.6 213.6,133.6 215.1,133.6 216.7,133.4 218.3,133.1 219.8,132.7 221.4,132.2 223.0,131.6 224.6,130.8 226.1,129.9 227.7,128.8 229.3,127.6 230.9,126.3 232.5,124.8 234.0,123.2 235.6,121.4 237.2,119.5 238.8,117.4 240.3,115.1 241.9,112.7 243.5,110.1 245.1,107.3 246.6,104.4 248.2,101.2 249.8,97.9 251.3,94.4 252.9,90.8 254.5,86.9 256.1,82.8 257.6,78.6 259.2,74.1 260.8,69.4 262.4,64.6 263.9,59.5 265.5,54.2 267.1,48.7 268.7,42.9 270.2,37.0 271.8,30.8 273.4,24.3 275.0,17.7 276.6,14.0 278.1,14.0 279.7,14.0 281.3,14.0 282.9,14.0 284.4,14.0 286.0,14.0\" fill=\"none\" stroke=\"#000\" stroke-width=\"1.8\"/><text x=\"208\" y=\"26\" font-size=\"12.5\">y = f(x)</text></svg></div>","correct":"Hàm số nghịch biến trên khoảng (−1; 1)","dist":["Hàm số đồng biến trên khoảng (−1; 1)","Hàm số nghịch biến trên khoảng (1; +∞)","Hàm số đạt cực tiểu tại x = −1"],"sol":"Trên khoảng (−1; 1) đồ thị đi xuống nên hàm số nghịch biến. Tại x = −1 hàm số đạt cực đại, và trên (1; +∞) đồ thị đi lên nên hàm số đồng biến.","tag":"Đọc đồ thị — đơn điệu và cực trị","opts":["Hàm số đồng biến trên khoảng (−1; 1)","Hàm số nghịch biến trên khoảng (−1; 1)","Hàm số nghịch biến trên khoảng (1; +∞)","Hàm số đạt cực tiểu tại x = −1"],"ans":1},{"type":"tn","q":"Hàm số y = x − ln x (với x &gt; 0) đạt cực tiểu tại điểm","correct":"x = 1","dist":["x = e","x = 0","x = 1/e"],"sol":"y′ = 1 − 1/x; y′ = 0 ⇔ x = 1. y′ đổi dấu từ − sang + tại x = 1 nên hàm số đạt cực tiểu tại x = 1 (x = 0 không thuộc tập xác định).","tag":"Cực trị của hàm chứa logarit","opts":["x = e","x = 0","x = 1/e","x = 1"],"ans":3},{"type":"tn","q":"Cho hàm số y = f(x) liên tục trên đoạn [−2; 3] và có bảng biến thiên trên đoạn đó như sau: x: −2 | 0 | 2 | 3 ; f(x): 1 ↗ 4 ↘ −3 ↗ 2. Giá trị nhỏ nhất của hàm số trên đoạn [−2; 3] bằng","correct":"−3","dist":["4","2","−1"],"sol":"Theo bảng biến thiên, giá trị nhỏ nhất trong các giá trị f(−2) = 1, f(0) = 4, f(2) = −3, f(3) = 2 là −3, đạt tại x = 2.","tag":"GTLN/GTNN trên đoạn từ bảng biến thiên","opts":["4","2","−3","−1"],"ans":2},{"type":"tn","q":"Một mẫu số liệu ghép nhóm có các tứ phân vị là Q₁ = 34, Q₂ = 46, Q₃ = 58. Khoảng tứ phân vị ΔQ của mẫu số liệu đó bằng","correct":"24","dist":["12","34","92"],"sol":"ΔQ = Q₃ − Q₁ = 58 − 34 = 24. (12 là Q₂ − Q₁, 92 là Q₃ + Q₁ — các bẫy tính nhầm.)","tag":"Thống kê — khoảng tứ phân vị","opts":["12","24","34","92"],"ans":1},{"type":"tn","q":"Giá trị lớn nhất của hàm số f(x) = x³ − 3x² − 9x + 2 trên đoạn [0; 4] bằng","correct":"2","dist":["−18","−25","−9"],"sol":"f′(x) = 3x² − 6x − 9 = 3(x − 3)(x + 1); trên [0; 4] chỉ xét x = 3. f(0) = 2, f(3) = −25, f(4) = −18. Giá trị lớn nhất là 2.","tag":"GTLN/GTNN tính toán trên đoạn","opts":["2","−18","−25","−9"],"ans":0}],"ds":[{"type":"ds","title":"Cho hàm số y = x³ − 6x² + 9x + 1 xét trên đoạn [0; 4]. Xét các mệnh đề sau:","items":[["y′ = 3x² − 12x + 9.",true,"Đạo hàm từng hạng: (x³)′ = 3x², (−6x²)′ = −12x, (9x)′ = 9, (1)′ = 0."],["Phương trình y′ = 0 có hai nghiệm x = 1 và x = 3, cả hai đều thuộc đoạn [0; 4].",true,"y′ = 3(x − 1)(x − 3) nên y′ = 0 ⇔ x = 1 hoặc x = 3, cả hai thuộc [0; 4]."],["y(1) = 4.",false,"y(1) = 1 − 6 + 9 + 1 = 5. Bẫy: tính nhầm số học khi thay x = 1."],["Giá trị lớn nhất của hàm số trên đoạn [0; 4] bằng 9.",false,"y(0) = 1, y(1) = 5, y(3) = 1, y(4) = 5 nên giá trị lớn nhất bằng 5. Bẫy: lấy nhầm hệ số 9 trong hàm số làm đáp án."]],"tag":"Hàm số · Khảo sát"},{"type":"ds","title":"Một sản phẩm mới được tung ra thị trường. Doanh số bán ra (đơn vị: nghìn sản phẩm) sau t tháng kể từ khi ra mắt được mô hình hóa bởi hàm số S(t) = −(1/4)t³ + 3t², với 0 ≤ t ≤ 12. Xét các mệnh đề sau:","items":[["S′(t) = −(3/4)t² + 6t.",true,"Đạo hàm từng hạng: (−(1/4)t³)′ = −(3/4)t², (3t²)′ = 6t."],["Phương trình S′(t) = 0 có nghiệm duy nhất t = 8 trên khoảng (0; 12).",true,"S′(t) = −(3/4)t(t − 8); S′ = 0 ⇔ t = 0 hoặc t = 8. Trên khoảng mở (0; 12) chỉ có nghiệm t = 8. Bẫy ngược: quên loại nghiệm t = 0 vì 0 không thuộc khoảng mở."],["Hàm số S đồng biến trên khoảng (8; 12).",false,"Trên (8; 12), S′(t) = −(3/4)t(t − 8) &lt; 0 nên S nghịch biến. Bẫy: đọc ngược dấu của đạo hàm."],["Doanh số lớn nhất đạt được là 64 nghìn sản phẩm.",true,"S(0) = 0, S(8) = −(1/4)·512 + 3·64 = −128 + 192 = 64, S(12) = −(1/4)·1728 + 3·144 = −432 + 432 = 0. Giá trị lớn nhất là 64 (nghìn sản phẩm), đạt tại t = 8."]],"tag":"Hàm số · Thực tiễn"},{"type":"ds","title":"Cho hàm số y = x³ − 3x² + 3x − 2. Xét các mệnh đề sau:","items":[["y′ = 3x² − 6x + 3.",true,"Đạo hàm từng hạng: (x³)′ = 3x², (−3x²)′ = −6x, (3x)′ = 3, (−2)′ = 0."],["Hàm số nghịch biến trên khoảng (0; 1).",false,"y′ = 3(x − 1)² ≥ 0 với mọi x nên hàm số đồng biến trên R, không nghịch biến trên bất kì khoảng nào. Bẫy: tưởng đạo hàm triệt tiêu tại x = 1 thì hàm số phải đổi chiều đơn điệu."],["Đồ thị hàm số có điểm uốn là I(1; −1), và I cũng là tâm đối xứng của đồ thị.",true,"y′′ = 6x − 6 = 0 ⇔ x = 1; y(1) = 1 − 3 + 3 − 2 = −1. y′′ đổi dấu tại x = 1 nên I(1; −1) là điểm uốn, đồng thời là tâm đối xứng của đồ thị hàm bậc ba."],["Đồ thị hàm số đi qua điểm (0; 1).",false,"y(0) = −2 nên đồ thị đi qua điểm (0; −2), không qua (0; 1). Bẫy: nhầm dấu của hằng số −2."]],"tag":"Hàm số · Khảo sát"},{"type":"ds","title":"Trong không gian Oxyz, cho tam giác ABC có A(1; 0; 1), B(3; 2; 0), C(2; −1; 2). Xét các mệnh đề sau:","items":[["AB→ = (2; 2; −1).",true,"AB→ = (3 − 1; 2 − 0; 0 − 1) = (2; 2; −1)."],["AB→ · AC→ = 1.",false,"AC→ = (1; −1; 1) nên AB→ · AC→ = 2·1 + 2·(−1) + (−1)·1 = −1. Bẫy: sai dấu của tích 2·(−1)."],["cos của góc BAC bằng −√3/9.",true,"cos(BAC) = (AB→ · AC→)/(|AB→|·|AC→|) = (−1)/(3·√3) = −√3/9."],["Diện tích tam giác ABC bằng √26.",false,"AB→ × AC→ = (1; −3; −4) có độ dài √26, nhưng diện tích tam giác bằng một nửa: S = √26/2. Bẫy: quên hệ số 1/2 của diện tích tam giác."]],"tag":"Vectơ · Oxyz"}],"tln":[{"type":"tln","q":"Giá trị nhỏ nhất của hàm số f(x) = (eˣ)² − 4eˣ bằng bao nhiêu?","ans":"−4","sol":"Đặt t = eˣ &gt; 0, ta có f = t² − 4t = (t − 2)² − 4 ≥ −4. Dấu bằng khi t = 2, tức x = ln 2. Vậy giá trị nhỏ nhất là −4.","tag":"Cực trị hàm mũ"},{"type":"tln","q":"Trong không gian Oxyz (một đơn vị tương ứng 1 mét), gốc O là trạm điều khiển. Một drone đang ở vị trí A(20; 30; 10) và bay theo hướng v₁→ = (40; 20; 10). Khi đạt độ cao 40 m, drone đổi hướng, bay theo hướng v₂→ = (20; 18; −8) để hạ cánh xuống mặt đất (mặt phẳng (Oxy)). Khoảng cách giữa điểm hạ cánh và trạm điều khiển bằng bao nhiêu mét?<div class=\"fig\"><svg width=\"340\" height=\"245\" viewBox=\"0 0 340 245\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"88.0,182.0 10.8,224.1 147.8,240.2 225.0,198.1\" fill=\"none\" stroke=\"#000\" stroke-width=\"0.9\" stroke-dasharray=\"5 4\"/><line x1=\"88.0\" y1=\"182.0\" x2=\"25.1\" y2=\"216.3\" stroke=\"#000\" stroke-width=\"1.1\"/><path d=\"M 25.1 216.3 L 30.5 209.2 L 34.1 215.6 z\" fill=\"#000\"/><text x=\"23.1\" y=\"230.3\" font-size=\"12.5\" text-anchor=\"middle\">x</text><line x1=\"88.0\" y1=\"182.0\" x2=\"185.2\" y2=\"193.4\" stroke=\"#000\" stroke-width=\"1.1\"/><path d=\"M 185.2 193.4 L 176.6 196.1 L 177.5 188.8 z\" fill=\"#000\"/><text x=\"193.2\" y=\"197.4\" font-size=\"12.5\" text-anchor=\"middle\">y</text><line x1=\"88.0\" y1=\"182.0\" x2=\"88.0\" y2=\"76.8\" stroke=\"#000\" stroke-width=\"1.1\"/><path d=\"M 88.0 76.8 L 91.7 85.0 L 84.3 85.0 z\" fill=\"#000\"/><text x=\"88.0\" y=\"70.8\" font-size=\"12.5\" text-anchor=\"middle\">z</text><text x=\"78.0\" y=\"196.0\" font-size=\"12.5\" text-anchor=\"middle\">O</text><line x1=\"89.2\" y1=\"147.4\" x2=\"89.2\" y2=\"191.6\" stroke=\"#000\" stroke-width=\"0.9\" stroke-dasharray=\"4 3\"/><line x1=\"125.2\" y1=\"108.7\" x2=\"125.2\" y2=\"210.1\" stroke=\"#000\" stroke-width=\"0.9\" stroke-dasharray=\"4 3\"/><line x1=\"89.2\" y1=\"147.4\" x2=\"125.2\" y2=\"108.7\" stroke=\"#000\" stroke-width=\"1.6\"/><path d=\"M 125.2 108.7 L 122.3 117.2 L 116.9 112.2 z\" fill=\"#000\"/><line x1=\"125.2\" y1=\"108.7\" x2=\"146.8\" y2=\"233.5\" stroke=\"#000\" stroke-width=\"1.6\"/><path d=\"M 146.8 233.5 L 141.7 226.0 L 149.0 224.8 z\" fill=\"#000\"/><circle cx=\"89.2\" cy=\"147.4\" r=\"2.8\" fill=\"#000\"/><circle cx=\"125.2\" cy=\"108.7\" r=\"2.8\" fill=\"#000\"/><circle cx=\"146.8\" cy=\"233.5\" r=\"2.8\" fill=\"#000\"/><text x=\"77.2\" y=\"149.4\" font-size=\"12.5\" text-anchor=\"middle\">A</text><text x=\"131.2\" y=\"98.7\" font-size=\"12.5\" text-anchor=\"start\">điểm đổi hướng</text><text x=\"158.8\" y=\"237.5\" font-size=\"12.5\" text-anchor=\"start\">điểm hạ cánh</text><text x=\"219.3\" y=\"219.2\" font-size=\"12.5\" text-anchor=\"middle\">mặt đất (Oxy)</text></svg></div>","ans":"300","sol":"Giai đoạn 1: cao độ z = 10 + 10t = 40 ⇔ t = 3; điểm đổi hướng P = (20 + 40·3; 30 + 20·3; 40) = (140; 90; 40). Giai đoạn 2: z = 40 − 8s = 0 ⇔ s = 5; điểm hạ cánh B = (140 + 20·5; 90 + 18·5; 0) = (240; 180; 0). Khoảng cách OB = √(240² + 180²) = √90000 = 300 (mét).","tag":"Chuyển động hai giai đoạn trong Oxyz — drone"},{"type":"tln","q":"Một cơ sở sản xuất x nghìn chai nước mỗi ngày (x &gt; 0). Chi phí trung bình để sản xuất mỗi nghìn chai là P(x) = x + 36/x + 7 (đơn vị: trăm nghìn đồng). Hỏi cơ sở nên sản xuất bao nhiêu nghìn chai mỗi ngày để chi phí trung bình thấp nhất?","ans":"6","sol":"Theo bất đẳng thức AM–GM: x + 36/x ≥ 2√(x · 36/x) = 12, nên P(x) ≥ 19. Dấu bằng khi x = 36/x ⇔ x² = 36 ⇔ x = 6 (vì x &gt; 0). Vậy nên sản xuất 6 nghìn chai mỗi ngày.","tag":"Tối ưu chi phí bằng AM–GM — sản xuất chai nước"},{"type":"tln","q":"Người ta làm một thùng chứa nước bằng tôn, có dạng hình hộp chữ nhật không có nắp, đáy là hình vuông, thể tích bằng 32 m³. Giá tôn là 150 nghìn đồng mỗi mét vuông (cùng một giá cho phần đáy và các mặt bên). Số tiền ít nhất để làm chiếc thùng đó là bao nhiêu nghìn đồng?<div class=\"fig\"><svg width=\"330\" height=\"240\" viewBox=\"0 0 330 240\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"150.0\" y1=\"185.0\" x2=\"226.5\" y2=\"194.0\" stroke=\"#000\" stroke-width=\"1.2\"/><line x1=\"226.5\" y1=\"194.0\" x2=\"177.0\" y2=\"221.0\" stroke=\"#000\" stroke-width=\"1.2\"/><line x1=\"177.0\" y1=\"221.0\" x2=\"100.5\" y2=\"212.0\" stroke=\"#000\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\"/><line x1=\"100.5\" y1=\"212.0\" x2=\"150.0\" y2=\"185.0\" stroke=\"#000\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\"/><line x1=\"150.0\" y1=\"185.0\" x2=\"150.0\" y2=\"119.0\" stroke=\"#000\" stroke-width=\"1.2\"/><line x1=\"226.5\" y1=\"194.0\" x2=\"226.5\" y2=\"128.0\" stroke=\"#000\" stroke-width=\"1.2\"/><line x1=\"177.0\" y1=\"221.0\" x2=\"177.0\" y2=\"155.0\" stroke=\"#000\" stroke-width=\"1.2\"/><line x1=\"100.5\" y1=\"212.0\" x2=\"100.5\" y2=\"146.0\" stroke=\"#000\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\"/><line x1=\"150.0\" y1=\"119.0\" x2=\"226.5\" y2=\"128.0\" stroke=\"#000\" stroke-width=\"1.2\"/><line x1=\"226.5\" y1=\"128.0\" x2=\"177.0\" y2=\"155.0\" stroke=\"#000\" stroke-width=\"1.2\"/><line x1=\"177.0\" y1=\"155.0\" x2=\"100.5\" y2=\"146.0\" stroke=\"#000\" stroke-width=\"1.2\"/><line x1=\"100.5\" y1=\"146.0\" x2=\"150.0\" y2=\"119.0\" stroke=\"#000\" stroke-width=\"1.2\"/><text x=\"188.2\" y=\"203.0\" font-size=\"12.5\" text-anchor=\"middle\">x</text><text x=\"215.8\" y=\"215.5\" font-size=\"12.5\" text-anchor=\"middle\">x</text><text x=\"242.5\" y=\"165.0\" font-size=\"12.5\" text-anchor=\"middle\">h</text></svg></div>","ans":"7200","sol":"Gọi cạnh đáy là x (m), chiều cao là h = 32/x². Diện tích tôn cần dùng: S(x) = x² + 4xh = x² + 128/x. S′(x) = 2x − 128/x² = 0 ⇔ x³ = 64 ⇔ x = 4, khi đó h = 2 và S nhỏ nhất bằng 16 + 32 = 48 m². Số tiền ít nhất là 48 × 150 = 7200 (nghìn đồng).","tag":"Tối ưu hình học — thùng tôn không nắp"},{"type":"tln","q":"Cho hình chóp S.ABC có đáy ABC là tam giác vuông tại B với AB = 3, BC = 4; cạnh SA vuông góc với mặt phẳng đáy và SA = 4. Gọi N là trung điểm của cạnh SC. Tích vô hướng AN→ · BC→ bằng bao nhiêu?<div class=\"fig\"><svg width=\"330\" height=\"262\" viewBox=\"0 0 330 262\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"130.0\" y1=\"182.0\" x2=\"222.5\" y2=\"192.9\" stroke=\"#000\" stroke-width=\"1.2\"/><line x1=\"222.5\" y1=\"192.9\" x2=\"155.2\" y2=\"229.6\" stroke=\"#000\" stroke-width=\"1.2\"/><line x1=\"155.2\" y1=\"229.6\" x2=\"130.0\" y2=\"182.0\" stroke=\"#000\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\"/><line x1=\"130.0\" y1=\"66.4\" x2=\"130.0\" y2=\"182.0\" stroke=\"#000\" stroke-width=\"1.2\"/><line x1=\"130.0\" y1=\"66.4\" x2=\"222.5\" y2=\"192.9\" stroke=\"#000\" stroke-width=\"1.2\"/><line x1=\"130.0\" y1=\"66.4\" x2=\"155.2\" y2=\"229.6\" stroke=\"#000\" stroke-width=\"1.2\"/><line x1=\"130.0\" y1=\"182.0\" x2=\"142.6\" y2=\"148.0\" stroke=\"#000\" stroke-width=\"1.6\"/><path d=\"M 142.6 148.0 L 143.2 157.0 L 136.3 154.4 z\" fill=\"#000\"/><line x1=\"222.5\" y1=\"192.9\" x2=\"155.2\" y2=\"229.6\" stroke=\"#000\" stroke-width=\"1.6\"/><path d=\"M 155.2 229.6 L 160.6 222.4 L 164.1 228.9 z\" fill=\"#000\"/><circle cx=\"142.6\" cy=\"148.0\" r=\"2.8\" fill=\"#000\"/><text x=\"130.0\" y=\"58.4\" font-size=\"12.5\" text-anchor=\"middle\">S</text><text x=\"118.0\" y=\"194.0\" font-size=\"12.5\" text-anchor=\"middle\">A</text><text x=\"232.5\" y=\"206.9\" font-size=\"12.5\" text-anchor=\"middle\">B</text><text x=\"143.2\" y=\"243.6\" font-size=\"12.5\" text-anchor=\"middle\">C</text><text x=\"154.6\" y=\"144.0\" font-size=\"12.5\" text-anchor=\"middle\">N</text></svg></div>","ans":"8","sol":"Đặt hệ tọa độ A(0; 0; 0), B(3; 0; 0), C(3; 4; 0), S(0; 0; 4). Trung điểm N của SC là (3/2; 2; 2), nên AN→ = (3/2; 2; 2). BC→ = (0; 4; 0). Tích vô hướng AN→ · BC→ = (3/2)·0 + 2·4 + 2·0 = 8.","tag":"Tích vô hướng trong hình chóp"},{"type":"tln","q":"Với hệ tọa độ Oxyz, một đèn pha được đặt tại điểm M(a; b; c). Gọi N là hình chiếu vuông góc của M trên mặt phẳng (Oxy), C là một điểm thuộc trục Oz, B là một điểm thuộc trục Oy. Biết OM = 20, góc MOC bằng 60° và góc NOB bằng 45°. Giá trị của biểu thức T = a + b + c bằng bao nhiêu? (kết quả làm tròn đến hàng phần mười)<div class=\"fig\"><svg width=\"340\" height=\"250\" viewBox=\"0 0 340 250\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"120.0\" y1=\"195.0\" x2=\"40.8\" y2=\"238.2\" stroke=\"#000\" stroke-width=\"1.1\"/><path d=\"M 40.8 238.2 L 46.3 231.0 L 49.8 237.5 z\" fill=\"#000\"/><text x=\"38.8\" y=\"252.2\" font-size=\"12.5\" text-anchor=\"middle\">x</text><line x1=\"120.0\" y1=\"195.0\" x2=\"242.4\" y2=\"209.4\" stroke=\"#000\" stroke-width=\"1.1\"/><path d=\"M 242.4 209.4 L 233.8 212.1 L 234.7 204.8 z\" fill=\"#000\"/><text x=\"250.4\" y=\"213.4\" font-size=\"12.5\" text-anchor=\"middle\">y</text><line x1=\"120.0\" y1=\"195.0\" x2=\"120.0\" y2=\"62.5\" stroke=\"#000\" stroke-width=\"1.1\"/><path d=\"M 120.0 62.5 L 123.7 70.7 L 116.3 70.7 z\" fill=\"#000\"/><text x=\"120.0\" y=\"56.5\" font-size=\"12.5\" text-anchor=\"middle\">z</text><text x=\"110.0\" y=\"209.0\" font-size=\"12.5\" text-anchor=\"middle\">O</text><line x1=\"120.0\" y1=\"195.0\" x2=\"170.4\" y2=\"129.0\" stroke=\"#000\" stroke-width=\"1.7\"/><line x1=\"170.4\" y1=\"129.0\" x2=\"170.4\" y2=\"225.0\" stroke=\"#000\" stroke-width=\"0.9\" stroke-dasharray=\"4 3\"/><line x1=\"120.0\" y1=\"195.0\" x2=\"170.4\" y2=\"225.0\" stroke=\"#000\" stroke-width=\"1.1\"/><line x1=\"170.4\" y1=\"225.0\" x2=\"206.7\" y2=\"205.2\" stroke=\"#000\" stroke-width=\"0.9\" stroke-dasharray=\"4 3\"/><line x1=\"170.4\" y1=\"129.0\" x2=\"120.0\" y2=\"99.0\" stroke=\"#000\" stroke-width=\"0.9\" stroke-dasharray=\"4 3\"/><circle cx=\"170.4\" cy=\"129.0\" r=\"2.8\" fill=\"#000\"/><circle cx=\"170.4\" cy=\"225.0\" r=\"2.8\" fill=\"#000\"/><circle cx=\"206.7\" cy=\"205.2\" r=\"2.8\" fill=\"#000\"/><circle cx=\"120.0\" cy=\"99.0\" r=\"2.8\" fill=\"#000\"/><text x=\"182.4\" y=\"125.0\" font-size=\"12.5\" text-anchor=\"middle\">M</text><text x=\"180.4\" y=\"239.0\" font-size=\"12.5\" text-anchor=\"middle\">N</text><text x=\"212.7\" y=\"221.2\" font-size=\"12.5\" text-anchor=\"middle\">B</text><text x=\"108.0\" y=\"103.0\" font-size=\"12.5\" text-anchor=\"middle\">C</text><text x=\"132.6\" y=\"127.5\" font-size=\"12.5\" text-anchor=\"middle\">60°</text><text x=\"142.1\" y=\"219.8\" font-size=\"12.5\" text-anchor=\"middle\">45°</text></svg></div>","ans":"34,5","sol":"Góc MOC = 60° là góc giữa OM và trục Oz nên c = OM·cos60° = 20·(1/2) = 10. Hình chiếu ON = OM·sin60° = 20·(√3/2) = 10√3. Góc NOB = 45° là góc giữa ON và trục Oy nên b = ON·cos45° = 10√3·(√2/2) = 5√6 ≈ 12,2 và a = ON·sin45° = 5√6 ≈ 12,2. Vậy T = a + b + c ≈ 12,247 + 12,247 + 10 = 34,495 ≈ 34,5.","tag":"Chiếu hai tầng — tọa độ điểm từ độ dài và hai góc (đèn pha)"}]},{"code":218,"level":"Loạt chuẩn 318 · Đề 2 — Hơn 318 một nấc","tn":[{"type":"tn","q":"Trong không gian Oxyz, cho hai điểm A(3; −1; 2) và B(−1; 5; 4). Điểm N đối xứng với A qua B có tọa độ là","correct":"(−5; 11; 6)","dist":["(1; 2; 3)","(−5; 9; 6)","(5; −11; −6)"],"sol":"B là trung điểm của AN nên N = 2B − A = (2.(−1) − 3; 2.5 − (−1); 2.4 − 2) = (−5; 11; 6).","tag":"Oxyz tọa độ","opts":["(1; 2; 3)","(−5; 11; 6)","(−5; 9; 6)","(5; −11; −6)"],"ans":1},{"type":"tn","q":"Trong không gian Oxyz, cho vectơ a = (2; −1; 2) và b = (1; 2; −2). Độ dài của vectơ v = 2a − b bằng","correct":"√61","dist":["√41","√51","√71"],"sol":"v = 2(2; −1; 2) − (1; 2; −2) = (3; −4; 6), |v| = √(9 + 16 + 36) = √61.","tag":"Độ dài vectơ tổ hợp","opts":["√41","√51","√61","√71"],"ans":2},{"type":"tn","q":"Đồ thị hàm số y = (4x + 1)/(2x − 3) có","correct":"tiệm cận ngang y = 2 và tiệm cận đứng x = 3/2","dist":["tiệm cận ngang y = 2 và tiệm cận đứng x = −3/2","tiệm cận ngang y = 1/2 và tiệm cận đứng x = 3/2","không có tiệm cận đứng"],"sol":"lim y khi x → ±∞ bằng 4/2 = 2 nên TCN là y = 2; mẫu bằng 0 tại x = 3/2 và giới hạn tại đó vô cực nên TCĐ là x = 3/2.","tag":"Tiệm cận","opts":["tiệm cận ngang y = 2 và tiệm cận đứng x = 3/2","tiệm cận ngang y = 2 và tiệm cận đứng x = −3/2","tiệm cận ngang y = 1/2 và tiệm cận đứng x = 3/2","không có tiệm cận đứng"],"ans":0},{"type":"tn","q":"Cho hàm số y = f(x) có bảng xét dấu đạo hàm như sau:<table class=\"data bbt\"><colgroup><col style=\"width:9.00%\"/><col style=\"width:6.00%\"/><col style=\"width:11.00%\"/><col style=\"width:6.00%\"/><col style=\"width:11.00%\"/><col style=\"width:6.00%\"/><col style=\"width:11.00%\"/><col style=\"width:6.00%\"/><col style=\"width:11.00%\"/><col style=\"width:6.00%\"/><col style=\"width:11.00%\"/><col style=\"width:6.00%\"/></colgroup><tr><td><i>x</i></td><td>−∞</td><td></td><td>−3</td><td></td><td>−1</td><td></td><td>2</td><td></td><td>3</td><td></td><td>+∞</td></tr><tr><td><i>f′(x)</i></td><td></td><td>−</td><td>0</td><td>+</td><td>0</td><td>+</td><td>0</td><td>−</td><td>0</td><td>+</td><td></td></tr></table>Số điểm cực trị của hàm số đã cho là","correct":"3","dist":["2","4","5"],"sol":"f' đổi dấu tại x = −3 (− sang +), x = 2 (+ sang −) và x = 3 (− sang +); tại x = −1 đạo hàm bằng 0 nhưng không đổi dấu. Vậy có 3 điểm cực trị.","tag":"Cực trị từ bảng xét dấu","opts":["2","4","5","3"],"ans":3},{"type":"tn","q":"Trong không gian Oxyz, hình chiếu vuông góc của điểm M(−3; 5; −2) trên mặt phẳng (Oxz) là điểm","correct":"(−3; 0; −2)","dist":["(−3; 5; 0)","(0; 5; −2)","(0; 0; −2)"],"sol":"Chiếu lên (Oxz) giữ nguyên x và z, tung độ thành 0: (−3; 0; −2).","tag":"Hình chiếu điểm","opts":["(−3; 5; 0)","(0; 5; −2)","(−3; 0; −2)","(0; 0; −2)"],"ans":2},{"type":"tn","q":"Cho hình hộp ABCD.A'B'C'D'. Mệnh đề nào sau đây đúng?","correct":"vectơ AB + vectơ AD + vectơ AA' = vectơ AC'","dist":["vectơ AB + vectơ AD + vectơ AA' = vectơ AC","vectơ AB + vectơ AA' = vectơ AD'","vectơ AB + vectơ AD = vectơ A'C"],"sol":"Theo quy tắc hình hộp, vectơ đường chéo AC' = AB + AD + AA'.","tag":"Quy tắc vectơ không gian","opts":["vectơ AB + vectơ AD + vectơ AA' = vectơ AC","vectơ AB + vectơ AD + vectơ AA' = vectơ AC'","vectơ AB + vectơ AA' = vectơ AD'","vectơ AB + vectơ AD = vectơ A'C"],"ans":1},{"type":"tn","q":"Hàm số nào dưới đây có bảng biến thiên như sau?<table class=\"data bbt\"><colgroup><col style=\"width:9.00%\"/><col style=\"width:6.00%\"/><col style=\"width:22.33%\"/><col style=\"width:6.00%\"/><col style=\"width:22.33%\"/><col style=\"width:6.00%\"/><col style=\"width:22.33%\"/><col style=\"width:6.00%\"/></colgroup><tr><td><i>x</i></td><td>−∞</td><td></td><td>0</td><td></td><td>2</td><td></td><td>+∞</td></tr><tr><td><i>y′</i></td><td></td><td>−</td><td>0</td><td>+</td><td>0</td><td>−</td><td></td></tr><tr><td><i>y</i></td><td>+∞</td><td>↘</td><td>1</td><td>↗</td><td>5</td><td>↘</td><td>−∞</td></tr></table>","correct":"y = −x³ + 3x² + 1","dist":["y = x³ − 3x² + 1","y = −x³ + 3x² − 1","y = −x³ − 3x² + 1"],"sol":"y = −x³ + 3x² + 1 có y' = −3x² + 6x = −3x(x − 2), đổi dấu −, +, − tại 0 và 2; y(0) = 1 (cực tiểu), y(2) = −8 + 12 + 1 = 5 (cực đại), khớp bảng biến thiên.","tag":"Nhận dạng hàm từ BBT","opts":["y = −x³ + 3x² + 1","y = x³ − 3x² + 1","y = −x³ + 3x² − 1","y = −x³ − 3x² + 1"],"ans":0},{"type":"tn","q":"Cho hàm số y = f(x) có đạo hàm liên tục trên ℝ. Đồ thị hàm số y = f′(x) như hình vẽ dưới đây. Mệnh đề nào sau đây đúng?<div class=\"fig\"><svg width=\"300\" height=\"230\" viewBox=\"0 0 300 230\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"28\" y1=\"95.5\" x2=\"290\" y2=\"95.5\" stroke=\"#000\" stroke-width=\"1.2\"/><line x1=\"180.3\" y1=\"208\" x2=\"180.3\" y2=\"10\" stroke=\"#000\" stroke-width=\"1.2\"/><path d=\"M 290 95.5 l -7 -3.5 l 0 7 z\" fill=\"#000\"/><path d=\"M 180.3 10 l -3.5 7 l 7 0 z\" fill=\"#000\"/><text x=\"284\" y=\"89.5\" font-size=\"12.5\">x</text><text x=\"186.3\" y=\"18\" font-size=\"12.5\">y</text><text x=\"167.3\" y=\"110.5\" font-size=\"12.5\">O</text><line x1=\"99.0\" y1=\"95.5\" x2=\"99.0\" y2=\"95.5\" stroke=\"#000\" stroke-width=\"0.9\" stroke-dasharray=\"4 3\"/><line x1=\"99.0\" y1=\"95.5\" x2=\"180.3\" y2=\"95.5\" stroke=\"#000\" stroke-width=\"0.9\" stroke-dasharray=\"4 3\"/><circle cx=\"99.0\" cy=\"95.5\" r=\"2.8\" fill=\"#000\"/><text x=\"95.0\" y=\"111.5\" font-size=\"12.5\">−2</text><text x=\"185.3\" y=\"99.5\" font-size=\"12.5\"></text><line x1=\"221.0\" y1=\"95.5\" x2=\"221.0\" y2=\"95.5\" stroke=\"#000\" stroke-width=\"0.9\" stroke-dasharray=\"4 3\"/><line x1=\"221.0\" y1=\"95.5\" x2=\"180.3\" y2=\"95.5\" stroke=\"#000\" stroke-width=\"0.9\" stroke-dasharray=\"4 3\"/><circle cx=\"221.0\" cy=\"95.5\" r=\"2.8\" fill=\"#000\"/><text x=\"217.0\" y=\"111.5\" font-size=\"12.5\">1</text><text x=\"185.3\" y=\"99.5\" font-size=\"12.5\"></text><polyline points=\"34.0,202.0 35.6,202.0 37.2,202.0 38.7,199.7 40.3,196.1 41.9,192.5 43.4,189.0 45.0,185.6 46.6,182.2 48.2,178.8 49.8,175.5 51.3,172.2 52.9,169.0 54.5,165.8 56.0,162.7 57.6,159.6 59.2,156.6 60.8,153.6 62.4,150.6 63.9,147.8 65.5,144.9 67.1,142.1 68.7,139.4 70.2,136.6 71.8,134.0 73.4,131.4 74.9,128.8 76.5,126.3 78.1,123.8 79.7,121.4 81.2,119.0 82.8,116.7 84.4,114.4 86.0,112.2 87.6,110.0 89.1,107.9 90.7,105.8 92.3,103.7 93.8,101.7 95.4,99.8 97.0,97.9 98.6,96.0 100.2,94.2 101.7,92.4 103.3,90.7 104.9,89.0 106.4,87.4 108.0,85.8 109.6,84.3 111.2,82.8 112.8,81.4 114.3,80.0 115.9,78.7 117.5,77.4 119.1,76.1 120.6,74.9 122.2,73.8 123.8,72.7 125.3,71.6 126.9,70.6 128.5,69.6 130.1,68.7 131.7,67.8 133.2,67.0 134.8,66.2 136.4,65.5 137.9,64.8 139.5,64.2 141.1,63.6 142.7,63.1 144.2,62.6 145.8,62.1 147.4,61.7 149.0,61.4 150.6,61.1 152.1,60.8 153.7,60.6 155.3,60.4 156.8,60.3 158.4,60.2 160.0,60.2 161.6,60.2 163.2,60.3 164.7,60.4 166.3,60.6 167.9,60.8 169.5,61.1 171.0,61.4 172.6,61.7 174.2,62.1 175.8,62.6 177.3,63.1 178.9,63.6 180.5,64.2 182.1,64.8 183.6,65.5 185.2,66.2 186.8,67.0 188.4,67.8 189.9,68.7 191.5,69.6 193.1,70.6 194.6,71.6 196.2,72.7 197.8,73.8 199.4,74.9 200.9,76.1 202.5,77.4 204.1,78.7 205.7,80.0 207.2,81.4 208.8,82.8 210.4,84.3 212.0,85.8 213.6,87.4 215.1,89.0 216.7,90.7 218.3,92.4 219.8,94.2 221.4,96.0 223.0,97.9 224.6,99.8 226.1,101.7 227.7,103.7 229.3,105.8 230.9,107.9 232.4,110.0 234.0,112.2 235.6,114.4 237.2,116.7 238.7,119.0 240.3,121.4 241.9,123.8 243.5,126.3 245.1,128.8 246.6,131.4 248.2,134.0 249.8,136.6 251.4,139.4 252.9,142.1 254.5,144.9 256.1,147.8 257.6,150.6 259.2,153.6 260.8,156.6 262.4,159.6 264.0,162.7 265.5,165.8 267.1,169.0 268.7,172.2 270.2,175.5 271.8,178.8 273.4,182.2 275.0,185.6 276.6,189.0 278.1,192.5 279.7,196.1 281.3,199.7 282.9,202.0 284.4,202.0 286.0,202.0\" fill=\"none\" stroke=\"#000\" stroke-width=\"1.8\"/><text x=\"208\" y=\"26\" font-size=\"12.5\">y = f′(x)</text></svg></div>","correct":"Hàm số đạt cực tiểu tại x = −2","dist":["Hàm số đạt cực đại tại x = −2","Hàm số đạt cực tiểu tại x = 1","Hàm số đồng biến trên khoảng (−2; +∞)"],"sol":"f'(x) &lt; 0 trước −2 và f'(x) &gt; 0 ngay sau −2 nên f' đổi dấu từ − sang + tại x = −2: hàm số đạt cực tiểu tại x = −2 (tại x = 1 là cực đại).","tag":"Đọc đồ thị","opts":["Hàm số đạt cực đại tại x = −2","Hàm số đạt cực tiểu tại x = 1","Hàm số đồng biến trên khoảng (−2; +∞)","Hàm số đạt cực tiểu tại x = −2"],"ans":3},{"type":"tn","q":"Cho hàm số f(x) = x²e^(−x). Mệnh đề nào sau đây đúng?","correct":"Hàm số đạt cực đại tại x = 2 với giá trị 4/e²","dist":["Hàm số đạt cực tiểu tại x = 2 với giá trị 4/e²","Hàm số đạt cực đại tại x = 0 với giá trị 0","Hàm số không có điểm cực trị"],"sol":"f'(x) = (2x − x²)e^(−x) = x(2 − x)e^(−x); f' đổi dấu từ + sang − tại x = 2 nên hàm số đạt cực đại tại x = 2, giá trị f(2) = 4e^(−2) = 4/e² (x = 0 là cực tiểu).","tag":"Cực trị hàm đặc biệt","opts":["Hàm số đạt cực tiểu tại x = 2 với giá trị 4/e²","Hàm số đạt cực đại tại x = 2 với giá trị 4/e²","Hàm số đạt cực đại tại x = 0 với giá trị 0","Hàm số không có điểm cực trị"],"ans":1},{"type":"tn","q":"Cho hàm số y = f(x) liên tục trên đoạn [−3; 2], tăng trên [−3; −1] từ giá trị 1 lên 4, giảm trên [−1; 1] xuống −2, tăng trên [1; 2] lên 3. Giá trị lớn nhất của hàm số trên đoạn [−3; 2] bằng","correct":"4","dist":["−2","3","1"],"sol":"Các giá trị ứng viên: f(−3) = 1, cực đại địa phương f(−1) = 4, f(1) = −2, f(2) = 3. Lớn nhất là 4.","tag":"GTLN/GTNN trên đoạn","opts":["−2","3","4","1"],"ans":2},{"type":"tn","q":"Một mẫu số liệu ghép nhóm về thời gian (phút) có bảng: [40; 50): 4; [50; 60): 8; [60; 70): 16; [70; 80): 8; [80; 90): 4. Phương sai của mẫu số liệu ghép nhóm này bằng","correct":"120","dist":["100","110","140"],"sol":"Giá trị đại diện 45, 55, 65, 75, 85; n = 40; trung bình x̄ = (45.4 + 55.8 + 65.16 + 75.8 + 85.4)/40 = 65. Phương sai = [4.(45−65)² + 8.(55−65)² + 16.0 + 8.(75−65)² + 4.(85−65)²]/40 = 4800/40 = 120.","tag":"Thống kê — phương sai mẫu ghép nhóm","opts":["120","100","110","140"],"ans":0},{"type":"tn","q":"Giá trị nhỏ nhất của hàm số f(x) = x⁴ − 2x² + 3 trên đoạn [−2; 1] bằng","correct":"2","dist":["11","3","9"],"sol":"f'(x) = 4x³ − 4x = 4x(x − 1)(x + 1); các điểm tới hạn trên đoạn: −1, 0, 1. f(−2) = 11, f(−1) = 2, f(0) = 3, f(1) = 2. Giá trị nhỏ nhất là 2.","tag":"GTLN/GTNN tính toán trên đoạn","opts":["11","3","9","2"],"ans":3}],"ds":[{"type":"ds","title":"Cho hàm số y = 2x³ − 3x² − 12x + 5 trên đoạn [−2; 3].","items":[["y' = 6x² − 6x − 12",true,"Đạo hàm từng hạng: (2x³)' = 6x², (−3x²)' = −6x, (−12x)' = −12."],["Hàm số đồng biến trên khoảng (−1; 2)",false,"y' = 6(x − 2)(x + 1) &lt; 0 trên (−1; 2) nên hàm số nghịch biến trên khoảng này."],["Giá trị lớn nhất của hàm số trên đoạn [−2; 3] bằng 12",true,"y' = 0 tại x = −1 và x = 2; y(−2) = 1, y(−1) = 12, y(2) = −15, y(3) = −4. Lớn nhất là 12."],["Giá trị nhỏ nhất của hàm số trên đoạn [−2; 3] bằng −4",false,"Giá trị nhỏ nhất là y(2) = −15, không phải −4 (đó là y(3))."]],"tag":"Hàm số · Khảo sát"},{"type":"ds","title":"Trong 8 giờ đầu sau khi khai trương, tổng doanh thu tích lũy (triệu đồng) của một cửa hàng được mô hình hóa bởi hàm số R(t) = −2t³ + 15t² + 36t, với t là thời gian tính bằng giờ, 0 ≤ t ≤ 8.","items":[["R'(t) = −6t² + 30t + 36",true,"Đạo hàm từng hạng: (−2t³)' = −6t², (15t²)' = 30t, (36t)' = 36."],["Phương trình R'(t) = 0 có đúng một nghiệm thuộc khoảng (0; 8), là t = 6",true,"R'(t) = −6(t − 6)(t + 1) = 0 cho t = 6 hoặc t = −1; chỉ t = 6 thuộc (0; 8)."],["Doanh thu tích lũy R(t) nghịch biến trên khoảng (0; 6)",false,"Trên (0; 6), R'(t) &gt; 0 nên R đồng biến; doanh thu tích lũy vẫn tăng, chỉ tăng chậm dần về cuối khoảng."],["Tổng doanh thu tích lũy lớn nhất trong 8 giờ đầu là 324 triệu đồng",true,"R tăng trên (0; 6), giảm trên (6; 8) nên cực đại tại t = 6: R(6) = −432 + 540 + 216 = 324 (R(8) = 224 &lt; 324)."]],"tag":"Hàm số · Thực tiễn"},{"type":"ds","title":"Cho hàm số y = x³ − 6x² + 9x − 2.","items":[["y' = 3x² − 12x + 9",true,"Đạo hàm từng hạng cho 3x² − 12x + 9."],["Hàm số đồng biến trên khoảng (1; 3)",false,"y' = 3(x − 1)(x − 3) &lt; 0 trên (1; 3) nên hàm số nghịch biến trên khoảng này."],["Tâm đối xứng của đồ thị hàm số là điểm I(2; 0)",true,"Điểm uốn tại x = −b/(3a) = 2; y(2) = 8 − 24 + 18 − 2 = 0 nên tâm đối xứng là I(2; 0)."],["Đồ thị hàm số cắt trục tung tại điểm (0; 2)",false,"y(0) = −2 nên đồ thị cắt trục tung tại (0; −2)."]],"tag":"Hàm số · Khảo sát"},{"type":"ds","title":"Trong không gian Oxyz, cho hình bình hành ABCD có A(1; −1; 0), B(3; 2; 1), C(5; 1; 3).","items":[["vectơ AB = (2; 3; 1) và vectơ AC = (4; 2; 3)",true,"AB = B − A = (2; 3; 1); AC = C − A = (4; 2; 3)."],["Tích vô hướng AB.AC = 15",false,"AB.AC = 2.4 + 3.2 + 1.3 = 17."],["cos(AB, AC) = 17/√406",true,"|AB| = √14, |AC| = √29, tích vô hướng bằng 17 nên cos = 17/(√14.√29) = 17/√406."],["Diện tích hình bình hành ABCD bằng 3√13",true,"AB × AC = (7; −2; −8), độ dài = √(49 + 4 + 64) = √117 = 3√13, đó là diện tích hình bình hành."]],"tag":"Vectơ · Oxyz"}],"tln":[{"type":"tln","q":"Giá trị nhỏ nhất của hàm số f(x) = e^x + 9e^(−x) bằng bao nhiêu?","ans":"6","sol":"Đặt t = e^x &gt; 0, f = t + 9/t ≥ 2√9 = 6 (AM–GM). Dấu bằng khi t = 3, tức x = ln 3. Vậy GTNN bằng 6.","tag":"Cực trị hàm mũ — AM–GM"},{"type":"tln","q":"Trong không gian Oxyz (một đơn vị ứng với 1 km), mặt phẳng (Oxy) là mặt đất, O là trạm điều khiển. Một trực thăng vận tải đang ở vị trí A(10; 40; 2) và bay theo hướng vectơ u1 = (120; 90; 4). Khi đạt độ cao 6 km, trực thăng đổi hướng theo vectơ u2 = (150; 200; −3) để hạ cánh xuống điểm B trên mặt đất. Khoảng cách giữa điểm hạ cánh B và trạm điều khiển O bằng bao nhiêu kilomet? (làm tròn đến hàng đơn vị)<div class=\"fig\"><svg width=\"340\" height=\"245\" viewBox=\"0 0 340 245\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"88.0,182.0 10.8,224.1 147.8,240.2 225.0,198.1\" fill=\"none\" stroke=\"#000\" stroke-width=\"0.9\" stroke-dasharray=\"5 4\"/><line x1=\"88.0\" y1=\"182.0\" x2=\"25.1\" y2=\"216.3\" stroke=\"#000\" stroke-width=\"1.1\"/><path d=\"M 25.1 216.3 L 30.5 209.2 L 34.1 215.6 z\" fill=\"#000\"/><text x=\"23.1\" y=\"230.3\" font-size=\"12.5\" text-anchor=\"middle\">x</text><line x1=\"88.0\" y1=\"182.0\" x2=\"185.2\" y2=\"193.4\" stroke=\"#000\" stroke-width=\"1.1\"/><path d=\"M 185.2 193.4 L 176.6 196.1 L 177.5 188.8 z\" fill=\"#000\"/><text x=\"193.2\" y=\"197.4\" font-size=\"12.5\" text-anchor=\"middle\">y</text><line x1=\"88.0\" y1=\"182.0\" x2=\"88.0\" y2=\"76.8\" stroke=\"#000\" stroke-width=\"1.1\"/><path d=\"M 88.0 76.8 L 91.7 85.0 L 84.3 85.0 z\" fill=\"#000\"/><text x=\"88.0\" y=\"70.8\" font-size=\"12.5\" text-anchor=\"middle\">z</text><text x=\"78.0\" y=\"196.0\" font-size=\"12.5\" text-anchor=\"middle\">O</text><line x1=\"89.2\" y1=\"147.4\" x2=\"89.2\" y2=\"191.6\" stroke=\"#000\" stroke-width=\"0.9\" stroke-dasharray=\"4 3\"/><line x1=\"125.2\" y1=\"108.7\" x2=\"125.2\" y2=\"210.1\" stroke=\"#000\" stroke-width=\"0.9\" stroke-dasharray=\"4 3\"/><line x1=\"89.2\" y1=\"147.4\" x2=\"125.2\" y2=\"108.7\" stroke=\"#000\" stroke-width=\"1.6\"/><path d=\"M 125.2 108.7 L 122.3 117.2 L 116.9 112.2 z\" fill=\"#000\"/><line x1=\"125.2\" y1=\"108.7\" x2=\"146.8\" y2=\"233.5\" stroke=\"#000\" stroke-width=\"1.6\"/><path d=\"M 146.8 233.5 L 141.7 226.0 L 149.0 224.8 z\" fill=\"#000\"/><circle cx=\"89.2\" cy=\"147.4\" r=\"2.8\" fill=\"#000\"/><circle cx=\"125.2\" cy=\"108.7\" r=\"2.8\" fill=\"#000\"/><circle cx=\"146.8\" cy=\"233.5\" r=\"2.8\" fill=\"#000\"/><text x=\"77.2\" y=\"149.4\" font-size=\"12.5\" text-anchor=\"middle\">A</text><text x=\"131.2\" y=\"98.7\" font-size=\"12.5\" text-anchor=\"start\">điểm đổi hướng</text><text x=\"158.8\" y=\"237.5\" font-size=\"12.5\" text-anchor=\"start\">B</text><text x=\"219.3\" y=\"219.2\" font-size=\"12.5\" text-anchor=\"middle\">mặt đất (Oxy)</text></svg></div>","ans":"682","sol":"Giai đoạn 1: z = 2 + 4t = 6 → t = 1, điểm đổi hướng P = (10 + 120; 40 + 90; 6) = (130; 130; 6). Giai đoạn 2: z = 6 − 3s = 0 → s = 2, B = (130 + 300; 130 + 400; 0) = (430; 530; 0). OB = √(430² + 530²) = √465800 ≈ 682,5 → làm tròn 682.","tag":"Chuyển động Oxyz hai giai đoạn — trực thăng"},{"type":"tln","q":"Một xưởng may nhận đơn sản xuất 9600 chiếc áo. Xưởng có một số máy may, mỗi máy sản xuất được 30 chiếc áo trong một giờ. Chi phí lắp đặt là 144 nghìn đồng cho mỗi máy; khi sản xuất, cần một người giám sát được trả 180 nghìn đồng mỗi giờ và sản xuất hoàn toàn tự động. Số máy xưởng nên sử dụng để tổng chi phí thấp nhất là bao nhiêu?","ans":"20","sol":"Dùng x máy: thời gian sản xuất = 9600/(30x) = 320/x giờ. Tổng chi phí (nghìn đồng) C(x) = 144x + 180.(320/x) = 144x + 57600/x. C'(x) = 144 − 57600/x² = 0 → x² = 400 → x = 20.","tag":"Tối ưu sản xuất — lập hàm chi phí"},{"type":"tln","q":"Người ta làm một thùng chứa bằng inox, dạng hình hộp chữ nhật không có nắp, chiều dài đáy gấp 2 lần chiều rộng đáy và thể tích của thùng là 36 m³. Giá inox là 200 nghìn đồng mỗi mét vuông (cùng một giá cho đáy và các mặt bên). Số tiền ít nhất để làm được thùng như trên là bao nhiêu nghìn đồng? (kết quả làm tròn đến hàng đơn vị)<div class=\"fig\"><svg width=\"330\" height=\"240\" viewBox=\"0 0 330 240\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"150.0\" y1=\"185.0\" x2=\"257.1\" y2=\"197.6\" stroke=\"#000\" stroke-width=\"1.2\"/><line x1=\"257.1\" y1=\"197.6\" x2=\"222.4\" y2=\"216.5\" stroke=\"#000\" stroke-width=\"1.2\"/><line x1=\"222.4\" y1=\"216.5\" x2=\"115.3\" y2=\"203.9\" stroke=\"#000\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\"/><line x1=\"115.3\" y1=\"203.9\" x2=\"150.0\" y2=\"185.0\" stroke=\"#000\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\"/><line x1=\"150.0\" y1=\"185.0\" x2=\"150.0\" y2=\"125.0\" stroke=\"#000\" stroke-width=\"1.2\"/><line x1=\"257.1\" y1=\"197.6\" x2=\"257.1\" y2=\"137.6\" stroke=\"#000\" stroke-width=\"1.2\"/><line x1=\"222.4\" y1=\"216.5\" x2=\"222.4\" y2=\"156.5\" stroke=\"#000\" stroke-width=\"1.2\"/><line x1=\"115.3\" y1=\"203.9\" x2=\"115.3\" y2=\"143.9\" stroke=\"#000\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\"/><line x1=\"150.0\" y1=\"125.0\" x2=\"257.1\" y2=\"137.6\" stroke=\"#000\" stroke-width=\"1.2\"/><line x1=\"257.1\" y1=\"137.6\" x2=\"222.4\" y2=\"156.5\" stroke=\"#000\" stroke-width=\"1.2\"/><line x1=\"222.4\" y1=\"156.5\" x2=\"115.3\" y2=\"143.9\" stroke=\"#000\" stroke-width=\"1.2\"/><line x1=\"115.3\" y1=\"143.9\" x2=\"150.0\" y2=\"125.0\" stroke=\"#000\" stroke-width=\"1.2\"/><text x=\"203.6\" y=\"203.0\" font-size=\"12.5\" text-anchor=\"middle\">2x</text><text x=\"253.8\" y=\"215.1\" font-size=\"12.5\" text-anchor=\"middle\">x</text><text x=\"273.1\" y=\"171.6\" font-size=\"12.5\" text-anchor=\"middle\">h</text></svg></div>","ans":"10800","sol":"Gọi chiều rộng đáy là x (m), chiều dài 2x, chiều cao h. Thể tích: 2x²h = 36 → h = 18/x². Diện tích inox: S = 2x² + 2h(x + 2x) = 2x² + 6xh = 2x² + 108/x. S′ = 4x − 108/x² = 0 → x³ = 27 → x = 3. S_min = 2·9 + 108/3 = 54 m². Tiền ít nhất = 54 × 200 = 10800 nghìn đồng.","tag":"Tối ưu hình học — hộp chữ nhật dài gấp đôi rộng"},{"type":"tln","q":"Cho hình chóp S.ABC có đáy ABC là tam giác vuông tại A, AB = 3, AC = 4, SA vuông góc với đáy và SA = 4. Gọi E là trung điểm của SB. Tích vô hướng vectơ EC.vectơ AB bằng bao nhiêu?<div class=\"fig\"><svg width=\"330\" height=\"262\" viewBox=\"0 0 330 262\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"130.0\" y1=\"182.0\" x2=\"222.5\" y2=\"192.9\" stroke=\"#000\" stroke-width=\"1.2\"/><line x1=\"222.5\" y1=\"192.9\" x2=\"66.4\" y2=\"216.7\" stroke=\"#000\" stroke-width=\"1.2\"/><line x1=\"66.4\" y1=\"216.7\" x2=\"130.0\" y2=\"182.0\" stroke=\"#000\" stroke-width=\"1.2\"/><line x1=\"130.0\" y1=\"66.4\" x2=\"130.0\" y2=\"182.0\" stroke=\"#000\" stroke-width=\"1.2\"/><line x1=\"130.0\" y1=\"66.4\" x2=\"222.5\" y2=\"192.9\" stroke=\"#000\" stroke-width=\"1.2\"/><line x1=\"130.0\" y1=\"66.4\" x2=\"66.4\" y2=\"216.7\" stroke=\"#000\" stroke-width=\"1.2\"/><line x1=\"176.2\" y1=\"129.6\" x2=\"66.4\" y2=\"216.7\" stroke=\"#000\" stroke-width=\"1.6\"/><path d=\"M 66.4 216.7 L 70.6 208.7 L 75.1 214.5 z\" fill=\"#000\"/><line x1=\"130.0\" y1=\"182.0\" x2=\"222.5\" y2=\"192.9\" stroke=\"#000\" stroke-width=\"1.6\"/><path d=\"M 222.5 192.9 L 213.9 195.6 L 214.7 188.3 z\" fill=\"#000\"/><circle cx=\"176.2\" cy=\"129.6\" r=\"2.8\" fill=\"#000\"/><text x=\"130.0\" y=\"58.4\" font-size=\"12.5\" text-anchor=\"middle\">S</text><text x=\"118.0\" y=\"194.0\" font-size=\"12.5\" text-anchor=\"middle\">A</text><text x=\"232.5\" y=\"206.9\" font-size=\"12.5\" text-anchor=\"middle\">B</text><text x=\"54.4\" y=\"230.7\" font-size=\"12.5\" text-anchor=\"middle\">C</text><text x=\"188.2\" y=\"125.6\" font-size=\"12.5\" text-anchor=\"middle\">E</text></svg></div>","ans":"-4,5","sol":"Đặt A = (0; 0; 0), B = (3; 0; 0), C = (0; 4; 0), S = (0; 0; 4). E là trung điểm SB nên E = (3/2; 0; 2). vectơ EC = (−3/2; 4; −2), vectơ AB = (3; 0; 0). Tích vô hướng = (−3/2).3 + 4.0 + (−2).0 = −9/2 = −4,5.","tag":"Tích vô hướng hình chóp"},{"type":"tln","q":"Một khinh khí cầu đang bay. Với hệ tọa độ Oxyz được thiết lập như sau: C là một điểm trên trục Oz, N là hình chiếu của M trên mặt phẳng (Oxy), B là hình chiếu của N trên trục Oy; M(a; b; c) là vị trí của khinh khí cầu, OM = 20, góc MOC = 58°, góc NOB = 35°. Giá trị của biểu thức T = a + b + c bằng bao nhiêu? (làm tròn đến hàng phần mười)<div class=\"fig\"><svg width=\"340\" height=\"250\" viewBox=\"0 0 340 250\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"120.0\" y1=\"195.0\" x2=\"40.8\" y2=\"238.2\" stroke=\"#000\" stroke-width=\"1.1\"/><path d=\"M 40.8 238.2 L 46.3 231.0 L 49.8 237.5 z\" fill=\"#000\"/><text x=\"38.8\" y=\"252.2\" font-size=\"12.5\" text-anchor=\"middle\">x</text><line x1=\"120.0\" y1=\"195.0\" x2=\"242.4\" y2=\"209.4\" stroke=\"#000\" stroke-width=\"1.1\"/><path d=\"M 242.4 209.4 L 233.8 212.1 L 234.7 204.8 z\" fill=\"#000\"/><text x=\"250.4\" y=\"213.4\" font-size=\"12.5\" text-anchor=\"middle\">y</text><line x1=\"120.0\" y1=\"195.0\" x2=\"120.0\" y2=\"62.5\" stroke=\"#000\" stroke-width=\"1.1\"/><path d=\"M 120.0 62.5 L 123.7 70.7 L 116.3 70.7 z\" fill=\"#000\"/><text x=\"120.0\" y=\"56.5\" font-size=\"12.5\" text-anchor=\"middle\">z</text><text x=\"110.0\" y=\"209.0\" font-size=\"12.5\" text-anchor=\"middle\">O</text><line x1=\"120.0\" y1=\"195.0\" x2=\"170.4\" y2=\"129.0\" stroke=\"#000\" stroke-width=\"1.7\"/><line x1=\"170.4\" y1=\"129.0\" x2=\"170.4\" y2=\"225.0\" stroke=\"#000\" stroke-width=\"0.9\" stroke-dasharray=\"4 3\"/><line x1=\"120.0\" y1=\"195.0\" x2=\"170.4\" y2=\"225.0\" stroke=\"#000\" stroke-width=\"1.1\"/><line x1=\"170.4\" y1=\"225.0\" x2=\"206.7\" y2=\"205.2\" stroke=\"#000\" stroke-width=\"0.9\" stroke-dasharray=\"4 3\"/><line x1=\"170.4\" y1=\"129.0\" x2=\"120.0\" y2=\"99.0\" stroke=\"#000\" stroke-width=\"0.9\" stroke-dasharray=\"4 3\"/><circle cx=\"170.4\" cy=\"129.0\" r=\"2.8\" fill=\"#000\"/><circle cx=\"170.4\" cy=\"225.0\" r=\"2.8\" fill=\"#000\"/><circle cx=\"206.7\" cy=\"205.2\" r=\"2.8\" fill=\"#000\"/><circle cx=\"120.0\" cy=\"99.0\" r=\"2.8\" fill=\"#000\"/><text x=\"182.4\" y=\"125.0\" font-size=\"12.5\" text-anchor=\"middle\">M</text><text x=\"180.4\" y=\"239.0\" font-size=\"12.5\" text-anchor=\"middle\">N</text><text x=\"212.7\" y=\"221.2\" font-size=\"12.5\" text-anchor=\"middle\">B</text><text x=\"108.0\" y=\"103.0\" font-size=\"12.5\" text-anchor=\"middle\">C</text><text x=\"132.6\" y=\"127.5\" font-size=\"12.5\" text-anchor=\"middle\">58°</text><text x=\"142.1\" y=\"219.8\" font-size=\"12.5\" text-anchor=\"middle\">35°</text></svg></div>","ans":"34,2","sol":"Chiếu hai tầng: c = OM.cos58° = 20cos58° ≈ 10,60; ON = OM.sin58° ≈ 16,96; b = ON.cos35° ≈ 13,89; a = ON.sin35° ≈ 9,73. T ≈ 9,73 + 13,89 + 10,60 = 34,22 → 34,2 (kiểm: a² + b² + c² = 400 = OM²).","tag":"Tọa độ từ độ dài và hai góc — khinh khí cầu"}]},{"code":219,"level":"Loạt chuẩn 318 · Đề 3 — Khó, trên 318","tn":[{"type":"tn","q":"Trong không gian Oxyz, cho ba điểm A(2; −3; 1), B(−4; 1; 5), C(6; 3; −2). Tọa độ điểm D sao cho tứ giác ABDC là hình bình hành (với các cặp đỉnh đối là A–C và B–D) là","correct":"A. (12; −1; −6)","dist":["B. (12; 1; −6)","C. (12; −1; 6)","D. (−12; −1; −6)"],"sol":"Hình bình hành ABDC có hai đường chéo AD và BC chung trung điểm, nên D = A + C − B = (2 + 6 − (−4); −3 + 3 − 1; 1 + (−2) − 5) = (12; −1; −6). Các phương án nhiễu chỉ sai dấu ở đúng một tọa độ.","tag":"Oxyz tọa độ","opts":["A. (12; −1; −6)","B. (12; 1; −6)","C. (12; −1; 6)","D. (−12; −1; −6)"],"ans":0},{"type":"tn","q":"Trong không gian Oxyz, cho hai vectơ a = (3; −1; 2) và b = (1; 2; −2). Độ dài của vectơ v = 2a − b bằng","correct":"C. √77","dist":["A. √74","B. √79","D. √85"],"sol":"v = 2(3; −1; 2) − (1; 2; −2) = (5; −4; 6). |v| = √(25 + 16 + 36) = √77.","tag":"Độ dài vectơ tổ hợp","opts":["A. √74","B. √79","C. √77","D. √85"],"ans":2},{"type":"tn","q":"Cho hàm số f(x) = (x² − 4x + 3)/(x² − 3x + 2). Tổng số đường tiệm cận đứng và tiệm cận ngang của đồ thị hàm số đã cho là","correct":"B. 2","dist":["A. 1","C. 3","D. 4"],"sol":"f(x) = [(x − 1)(x − 3)]/[(x − 1)(x − 2)], tập xác định x ≠ 1, x ≠ 2. Với x ≠ 1: f(x) = (x − 3)/(x − 2). Tại x = 1 đồ thị có lỗ hổng (giới hạn hữu hạn −2) nên không phải tiệm cận đứng; tại x = 2 giới hạn vô cực nên x = 2 là tiệm cận đứng. Khi x → ±∞, f(x) → 1 nên y = 1 là tiệm cận ngang. Tổng số: 2.","tag":"Tiệm cận","opts":["A. 1","B. 2","C. 3","D. 4"],"ans":1},{"type":"tn","q":"Cho hàm số y = f(x) có đạo hàm trên ℝ và bảng xét dấu của f′(x) như sau:<table class=\"data bbt\"><colgroup><col style=\"width:9.00%\"/><col style=\"width:6.00%\"/><col style=\"width:15.25%\"/><col style=\"width:6.00%\"/><col style=\"width:15.25%\"/><col style=\"width:6.00%\"/><col style=\"width:15.25%\"/><col style=\"width:6.00%\"/><col style=\"width:15.25%\"/><col style=\"width:6.00%\"/></colgroup><tr><td><i>x</i></td><td>−∞</td><td></td><td>−1</td><td></td><td>2</td><td></td><td>4</td><td></td><td>+∞</td></tr><tr><td><i>f′(x)</i></td><td></td><td>+</td><td>0</td><td>−</td><td>0</td><td>−</td><td>0</td><td>+</td><td></td></tr></table>Số điểm cực trị của hàm số đã cho là","correct":"D. 2","dist":["A. 1","B. 3","C. 4"],"sol":"Cực trị chỉ xuất hiện nơi f′ đổi dấu: tại x = −1 (dương sang âm, cực đại) và x = 4 (âm sang dương, cực tiểu). Tại x = 2 đạo hàm triệt tiêu nhưng không đổi dấu nên không là cực trị. Có 2 điểm cực trị.","tag":"Cực trị từ bảng xét dấu","opts":["A. 1","B. 3","C. 4","D. 2"],"ans":3},{"type":"tn","q":"Trong không gian Oxyz, hình chiếu vuông góc của điểm M(−3; 7; −1) lên mặt phẳng (Oxz) là điểm N. Giá trị a + b + c, với N(a; b; c), bằng","correct":"C. −4","dist":["A. −3","B. 3","D. −11"],"sol":"Chiếu lên (Oxz) giữ nguyên hoành độ và cao độ, tung độ thành 0: N(−3; 0; −1). Vậy a + b + c = −3 + 0 + (−1) = −4.","tag":"Hình chiếu điểm","opts":["A. −3","B. 3","C. −4","D. −11"],"ans":2},{"type":"tn","q":"Cho tứ diện ABCD, gọi M là trung điểm của cạnh CD. Mệnh đề nào sau đây đúng?","correct":"A. AC + AD = 2AM (các vectơ tương ứng)","dist":["B. AC − AD = 2AM (các vectơ tương ứng)","C. AC + AD = AM (các vectơ tương ứng)","D. AC + AD = 2CM (các vectơ tương ứng)"],"sol":"M là trung điểm của CD nên theo quy tắc trung điểm: AC + AD = 2AM (tổng hai vectơ chung gốc A tới hai đầu đoạn CD bằng hai lần vectơ tới trung điểm).","tag":"Quy tắc vectơ không gian","opts":["A. AC + AD = 2AM (các vectơ tương ứng)","B. AC − AD = 2AM (các vectơ tương ứng)","C. AC + AD = AM (các vectơ tương ứng)","D. AC + AD = 2CM (các vectơ tương ứng)"],"ans":0},{"type":"tn","q":"Hàm số nào dưới đây có bảng biến thiên như sau?<table class=\"data bbt\"><colgroup><col style=\"width:9.00%\"/><col style=\"width:6.00%\"/><col style=\"width:22.33%\"/><col style=\"width:6.00%\"/><col style=\"width:22.33%\"/><col style=\"width:6.00%\"/><col style=\"width:22.33%\"/><col style=\"width:6.00%\"/></colgroup><tr><td><i>x</i></td><td>−∞</td><td></td><td>−1</td><td></td><td>2</td><td></td><td>+∞</td></tr><tr><td><i>y′</i></td><td></td><td>−</td><td>0</td><td>+</td><td>0</td><td>−</td><td></td></tr><tr><td><i>y</i></td><td>+∞</td><td>↘</td><td>−5/2</td><td>↗</td><td>11</td><td>↘</td><td>−∞</td></tr></table>","correct":"B. y = −x³ + (3/2)x² + 6x + 1","dist":["A. y = x³ − (3/2)x² − 6x + 1","C. y = −x³ + (3/2)x² + 6x + 5","D. y = −x⁴ + 2x² + 1"],"sol":"y′ đổi dấu − sang + tại −1 và + sang − tại 2 nên hàm bậc ba có hệ số dẫn đầu âm và y′ = −3(x + 1)(x − 2). Chỉ phương án B thỏa mãn đồng thời cả vị trí cực trị lẫn giá trị: y(−1) = −5/2, y(2) = 11 (phương án C sai hai giá trị cực trị, A ngược dấu đạo hàm, D là hàm trùng phương có 3 cực trị).","tag":"Nhận dạng hàm từ BBT","opts":["A. y = x³ − (3/2)x² − 6x + 1","B. y = −x³ + (3/2)x² + 6x + 1","C. y = −x³ + (3/2)x² + 6x + 5","D. y = −x⁴ + 2x² + 1"],"ans":1},{"type":"tn","q":"Cho hàm số y = f(x) liên tục trên đoạn [−3; 3] và có đồ thị như hình vẽ dưới đây. Mệnh đề nào sau đây đúng?<div class=\"fig\"><svg width=\"300\" height=\"230\" viewBox=\"0 0 300 230\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"28\" y1=\"125.1\" x2=\"290\" y2=\"125.1\" stroke=\"#000\" stroke-width=\"1.2\"/><line x1=\"160.0\" y1=\"208\" x2=\"160.0\" y2=\"10\" stroke=\"#000\" stroke-width=\"1.2\"/><path d=\"M 290 125.1 l -7 -3.5 l 0 7 z\" fill=\"#000\"/><path d=\"M 160.0 10 l -3.5 7 l 7 0 z\" fill=\"#000\"/><text x=\"284\" y=\"119.1\" font-size=\"12.5\">x</text><text x=\"166.0\" y=\"18\" font-size=\"12.5\">y</text><text x=\"147.0\" y=\"140.1\" font-size=\"12.5\">O</text><line x1=\"57.8\" y1=\"167.8\" x2=\"57.8\" y2=\"125.1\" stroke=\"#000\" stroke-width=\"0.9\" stroke-dasharray=\"4 3\"/><line x1=\"57.8\" y1=\"167.8\" x2=\"160.0\" y2=\"167.8\" stroke=\"#000\" stroke-width=\"0.9\" stroke-dasharray=\"4 3\"/><circle cx=\"57.8\" cy=\"167.8\" r=\"2.8\" fill=\"#000\"/><text x=\"53.8\" y=\"141.1\" font-size=\"12.5\">−3</text><text x=\"165.0\" y=\"171.8\" font-size=\"12.5\">−2</text><line x1=\"125.9\" y1=\"39.6\" x2=\"125.9\" y2=\"125.1\" stroke=\"#000\" stroke-width=\"0.9\" stroke-dasharray=\"4 3\"/><line x1=\"125.9\" y1=\"39.6\" x2=\"160.0\" y2=\"39.6\" stroke=\"#000\" stroke-width=\"0.9\" stroke-dasharray=\"4 3\"/><circle cx=\"125.9\" cy=\"39.6\" r=\"2.8\" fill=\"#000\"/><text x=\"121.9\" y=\"141.1\" font-size=\"12.5\">−1</text><text x=\"165.0\" y=\"43.6\" font-size=\"12.5\">4</text><line x1=\"194.1\" y1=\"146.5\" x2=\"194.1\" y2=\"125.1\" stroke=\"#000\" stroke-width=\"0.9\" stroke-dasharray=\"4 3\"/><line x1=\"194.1\" y1=\"146.5\" x2=\"160.0\" y2=\"146.5\" stroke=\"#000\" stroke-width=\"0.9\" stroke-dasharray=\"4 3\"/><circle cx=\"194.1\" cy=\"146.5\" r=\"2.8\" fill=\"#000\"/><text x=\"190.1\" y=\"141.1\" font-size=\"12.5\">1</text><text x=\"165.0\" y=\"150.5\" font-size=\"12.5\">−1</text><line x1=\"262.2\" y1=\"82.4\" x2=\"262.2\" y2=\"125.1\" stroke=\"#000\" stroke-width=\"0.9\" stroke-dasharray=\"4 3\"/><line x1=\"262.2\" y1=\"82.4\" x2=\"160.0\" y2=\"82.4\" stroke=\"#000\" stroke-width=\"0.9\" stroke-dasharray=\"4 3\"/><circle cx=\"262.2\" cy=\"82.4\" r=\"2.8\" fill=\"#000\"/><text x=\"258.2\" y=\"141.1\" font-size=\"12.5\">3</text><text x=\"165.0\" y=\"86.4\" font-size=\"12.5\">2</text><polyline points=\"57.8,167.8 59.1,167.7 60.4,167.3 61.7,166.6 62.9,165.8 64.2,164.6 65.5,163.3 66.8,161.8 68.1,160.0 69.3,158.1 70.6,156.0 71.9,153.7 73.2,151.3 74.4,148.7 75.7,146.0 77.0,143.1 78.3,140.1 79.5,137.1 80.8,133.9 82.1,130.6 83.4,127.3 84.7,123.8 85.9,120.4 87.2,116.9 88.5,113.3 89.8,109.7 91.0,106.1 92.3,102.5 93.6,98.9 94.9,95.3 96.1,91.8 97.4,88.2 98.7,84.8 100.0,81.3 101.3,78.0 102.5,74.7 103.8,71.5 105.1,68.3 106.4,65.3 107.6,62.4 108.9,59.7 110.2,57.0 111.5,54.5 112.8,52.2 114.0,50.0 115.3,48.0 116.6,46.2 117.9,44.6 119.1,43.2 120.4,42.0 121.7,41.1 123.0,40.4 124.2,39.9 125.5,39.7 126.8,39.7 128.1,39.9 129.4,40.4 130.6,41.1 131.9,41.9 133.2,43.0 134.5,44.2 135.7,45.6 137.0,47.2 138.3,48.9 139.6,50.7 140.8,52.7 142.1,54.9 143.4,57.1 144.7,59.4 146.0,61.9 147.2,64.4 148.5,67.0 149.8,69.7 151.1,72.5 152.3,75.3 153.6,78.2 154.9,81.1 156.2,84.1 157.4,87.0 158.7,90.0 160.0,93.0 161.3,96.0 162.6,99.0 163.8,102.0 165.1,105.0 166.4,107.9 167.7,110.8 168.9,113.6 170.2,116.4 171.5,119.1 172.8,121.7 174.0,124.2 175.3,126.7 176.6,129.0 177.9,131.2 179.2,133.4 180.4,135.3 181.7,137.2 183.0,138.9 184.3,140.5 185.5,141.9 186.8,143.1 188.1,144.1 189.4,145.0 190.6,145.7 191.9,146.1 193.2,146.4 194.5,146.4 195.8,146.3 197.0,146.1 198.3,145.7 199.6,145.3 200.9,144.7 202.1,144.0 203.4,143.2 204.7,142.2 206.0,141.3 207.2,140.2 208.5,139.0 209.8,137.8 211.1,136.4 212.4,135.1 213.6,133.6 214.9,132.1 216.2,130.5 217.5,128.9 218.7,127.3 220.0,125.6 221.3,123.9 222.6,122.2 223.9,120.4 225.1,118.6 226.4,116.8 227.7,115.0 229.0,113.2 230.2,111.4 231.5,109.6 232.8,107.8 234.1,106.1 235.3,104.3 236.6,102.6 237.9,101.0 239.2,99.3 240.5,97.7 241.7,96.2 243.0,94.7 244.3,93.3 245.6,91.9 246.8,90.6 248.1,89.4 249.4,88.3 250.7,87.2 251.9,86.3 253.2,85.4 254.5,84.6 255.8,83.9 257.1,83.4 258.3,82.9 259.6,82.6 260.9,82.4 262.2,82.4\" fill=\"none\" stroke=\"#000\" stroke-width=\"1.8\"/><text x=\"208\" y=\"26\" font-size=\"12.5\">y = f(x)</text></svg></div>","correct":"D. Hàm số nghịch biến trên khoảng (−1; 1)","dist":["A. Giá trị lớn nhất của hàm số trên [−3; 3] bằng 2","B. Hàm số đồng biến trên khoảng (0; 2)","C. Giá trị nhỏ nhất của hàm số trên [−3; 3] bằng −1"],"sol":"Trên (−1; 1) đồ thị đi xuống từ cực đại tới cực tiểu nên hàm nghịch biến. Các phương án còn lại sai: giá trị lớn nhất là 4 (tại x = −1), giá trị nhỏ nhất là −2 (tại đầu mút x = −3), trên (0; 2) hàm vừa giảm (0; 1) vừa tăng (1; 2).","tag":"Đọc đồ thị","opts":["A. Giá trị lớn nhất của hàm số trên [−3; 3] bằng 2","B. Hàm số đồng biến trên khoảng (0; 2)","C. Giá trị nhỏ nhất của hàm số trên [−3; 3] bằng −1","D. Hàm số nghịch biến trên khoảng (−1; 1)"],"ans":3},{"type":"tn","q":"Hàm số y = (ln x)/x đạt cực đại tại điểm","correct":"C. x = e","dist":["A. x = 1","B. x = 1/e","D. x = √e"],"sol":"Trên (0; +∞): y′ = (1 − ln x)/x². y′ = 0 khi ln x = 1, tức x = e; y′ đổi dấu từ dương sang âm tại x = e nên hàm đạt cực đại tại x = e.","tag":"Cực trị hàm đặc biệt (ln)","opts":["A. x = 1","B. x = 1/e","C. x = e","D. x = √e"],"ans":2},{"type":"tn","q":"Cho hàm số y = f(x) liên tục trên đoạn [−3; 2] với bảng biến thiên (dạng dòng) như sau: tại x = −3, f = −5; hàm tăng trên (−3; 0) tới f(0) = 4; hàm giảm trên (0; 2) tới f(2) = 1. Giá trị nhỏ nhất của hàm số trên đoạn [−3; 2] bằng","correct":"D. −5","dist":["A. 1","B. 4","C. 0"],"sol":"Trên đoạn [−3; 2] hàm chỉ tăng rồi giảm, nên giá trị nhỏ nhất đạt tại một trong hai đầu mút: min{f(−3), f(2)} = min{−5, 1} = −5.","tag":"GTLN/GTNN trên đoạn","opts":["A. 1","B. 4","C. 0","D. −5"],"ans":3},{"type":"tn","q":"Một mẫu số liệu ghép nhóm về thời gian (phút) hoàn thành bài kiểm tra của 40 học sinh được cho dạng dòng như sau: nhóm [0; 10): 5 học sinh; nhóm [10; 20): 10 học sinh; nhóm [20; 30): 15 học sinh; nhóm [30; 40): 10 học sinh. Phương sai của mẫu số liệu ghép nhóm này bằng","correct":"A. 93,75","dist":["B. 96,15","C. 90,25","D. 100"],"sol":"Giá trị đại diện các nhóm: 5; 15; 25; 35. Số trung bình x̄ = (5·5 + 10·15 + 15·25 + 10·35)/40 = 22,5. Phương sai s² = [5(5 − 22,5)² + 10(15 − 22,5)² + 15(25 − 22,5)² + 10(35 − 22,5)²]/40 = 3750/40 = 93,75.","tag":"Thống kê — phương sai ghép nhóm","opts":["A. 93,75","B. 96,15","C. 90,25","D. 100"],"ans":0},{"type":"tn","q":"Giá trị lớn nhất của hàm số f(x) = 2x³ + 3x² − 12x + 1 trên đoạn [−3; 1] bằng","correct":"B. 21","dist":["A. 10","C. 17","D. 19"],"sol":"f′(x) = 6x² + 6x − 12 = 6(x + 2)(x − 1); trên [−3; 1] f′ triệt tiêu tại x = −2. f(−3) = 10, f(−2) = 21, f(1) = −6. Giá trị lớn nhất là 21 (phương án 10 là bẫy chỉ tính đầu mút).","tag":"GTLN/GTNN tính toán","opts":["A. 10","B. 21","C. 17","D. 19"],"ans":1}],"ds":[{"type":"ds","title":"Cho hàm số y = x³ − 3x² − 9x + 2 xét trên đoạn [−1; 4]. Xét các mệnh đề sau:","items":[["y′ = 3x² − 6x − 9.",true,"Đạo hàm trực tiếp: (x³)′ = 3x², (−3x²)′ = −6x, (−9x)′ = −9."],["Phương trình y′ = 0 có hai nghiệm phân biệt đều nằm trong khoảng (−1; 4).",false,"y′ = 3(x − 3)(x + 1) = 0 cho x = 3 và x = −1; nghiệm x = −1 là đầu mút, không thuộc khoảng mở (−1; 4)."],["Giá trị lớn nhất của hàm số trên đoạn [−1; 4] bằng 7 và đạt được tại x = −1.",true,"y(−1) = 7, y(3) = −25, y(4) = −18; giá trị lớn nhất là 7 tại đầu mút x = −1."],["Giá trị nhỏ nhất của hàm số trên đoạn [−1; 4] bằng −18.",false,"Giá trị nhỏ nhất là −25 tại điểm cực tiểu x = 3; −18 chỉ là giá trị tại đầu mút x = 4."]],"tag":"Hàm số · Khảo sát"},{"type":"ds","title":"Một cửa hàng bán sản phẩm theo mùa ghi nhận số đơn hàng mỗi tháng trong năm đầu tiên (đơn vị: trăm đơn) được mô hình hoá bởi hàm số f(t) = −t³ + 18t² − 81t + 120, với t là số tháng kể từ khi bắt đầu bán, t ∈ [0; 12]. Xét các mệnh đề sau:","items":[["a) f′(t) = −3t² + 36t − 81.",true,"Đạo hàm trực tiếp từng số hạng. Đúng."],["b) Phương trình f′(t) = 0 có đúng một nghiệm thuộc đoạn [0; 12].",false,"f′(t) = −3(t − 3)(t − 9) nên có hai nghiệm t = 3 và t = 9, đều thuộc [0; 12]. Mệnh đề sai."],["c) Số đơn hàng tăng (hàm f đồng biến) trong khoảng thời gian từ tháng thứ 3 đến tháng thứ 9.",true,"Trên (3; 9), f′(t) = −3(t − 3)(t − 9) &gt; 0 nên f đồng biến. Đúng."],["d) Trong 12 tháng đầu, số đơn hàng thấp nhất là 12 (trăm đơn), đạt được tại hai thời điểm t = 3 và t = 12.",true,"f giảm trên [0; 3], tăng trên [3; 9], giảm trên [9; 12]. f(0) = 120, f(3) = 12, f(9) = 120, f(12) = 12. Giá trị nhỏ nhất trên [0; 12] là 12, đạt tại t = 3 và t = 12. Đúng (ý vận dụng cao: phải đối chiếu cả hai đầu mút với điểm cực tiểu)."]],"tag":"Hàm số · Thực tiễn"},{"type":"ds","title":"Cho hàm số y = f(x) = 2x³ − 6x² + 5. Xét các mệnh đề sau:","items":[["a) f′(x) = 6x² − 12x.",true,"Đạo hàm trực tiếp. Đúng."],["b) Hàm số nghịch biến trên khoảng (0; 2).",true,"f′(x) = 6x(x − 2) &lt; 0 với mọi x ∈ (0; 2) nên hàm nghịch biến trên khoảng này. Đúng."],["c) Đồ thị hàm số có tâm đối xứng là điểm I(1; 1).",true,"Điểm uốn tại x = −b/(3a) = 1, f(1) = 2 − 6 + 5 = 1. Đồ thị hàm bậc ba nhận điểm uốn I(1; 1) làm tâm đối xứng. Đúng."],["d) Giá trị cực tiểu của hàm số bằng 1.",false,"Cực trị: f(0) = 5 (cực đại), f(2) = 16 − 24 + 5 = −3 (cực tiểu). Giá trị cực tiểu là −3, không phải 1 (1 là tung độ tâm đối xứng — bẫy). Mệnh đề sai."]],"tag":"Hàm số · Khảo sát"},{"type":"ds","title":"Trong không gian Oxyz, cho ba điểm A(1; 0; −2), B(3; 2; 0), C(−1; 4; 2). Xét các mệnh đề sau:","items":[["a) Vectơ AB = (2; 2; 2).",true,"AB = (3 − 1; 2 − 0; 0 − (−2)) = (2; 2; 2). Đúng."],["b) Tích vô hướng AB·AC = 12.",true,"AC = (−2; 4; 4). AB·AC = 2·(−2) + 2·4 + 2·4 = −4 + 8 + 8 = 12. Đúng."],["c) cos của góc BAC bằng 1/2.",false,"|AB| = 2√3, |AC| = 6, nên cos(BAC) = 12/(2√3 · 6) = √3/3, khác 1/2. Mệnh đề sai."],["d) Diện tích tam giác ABC bằng 6√2.",true,"Tích có hướng AB × AC = (0; −12; 12) có độ dài 12√2; diện tích tam giác bằng một nửa: 6√2. Đúng."]],"tag":"Vectơ · Oxyz"}],"tln":[{"type":"tln","q":"Giá trị lớn nhất của hàm số f(x) = x·e^(−x) trên khoảng [0; +∞) bằng bao nhiêu? (kết quả làm tròn đến hàng phần trăm)","ans":"0,37","sol":"f′(x) = e^(−x)(1 − x), bằng 0 tại x = 1; f tăng trên [0; 1), giảm trên (1; +∞) nên GTLN = f(1) = 1/e ≈ 0,37.","tag":"Cực trị hàm mũ — hai tầng"},{"type":"tln","q":"Trong không gian Oxyz (một đơn vị tương ứng 1 km), mặt phẳng (Oxy) được giả định là mặt đất, gốc O là trạm điều phối. Một máy bay vận chuyển hàng đang ở vị trí A(20; 30; 3) và chuyển động theo hướng v₁ = (100; 200; 2). Khi đạt độ cao 8 km, máy bay chuyển sang hướng v₂ = (150; 100; −4) để hạ xuống điểm giao hàng B trên mặt đất. Khoảng cách giữa điểm B và trạm điều phối bằng bao nhiêu kilomet? (làm tròn đến hàng đơn vị)<div class=\"fig\"><svg width=\"340\" height=\"245\" viewBox=\"0 0 340 245\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"88.0,182.0 10.8,224.1 147.8,240.2 225.0,198.1\" fill=\"none\" stroke=\"#000\" stroke-width=\"0.9\" stroke-dasharray=\"5 4\"/><line x1=\"88.0\" y1=\"182.0\" x2=\"25.1\" y2=\"216.3\" stroke=\"#000\" stroke-width=\"1.1\"/><path d=\"M 25.1 216.3 L 30.5 209.2 L 34.1 215.6 z\" fill=\"#000\"/><text x=\"23.1\" y=\"230.3\" font-size=\"12.5\" text-anchor=\"middle\">x</text><line x1=\"88.0\" y1=\"182.0\" x2=\"185.2\" y2=\"193.4\" stroke=\"#000\" stroke-width=\"1.1\"/><path d=\"M 185.2 193.4 L 176.6 196.1 L 177.5 188.8 z\" fill=\"#000\"/><text x=\"193.2\" y=\"197.4\" font-size=\"12.5\" text-anchor=\"middle\">y</text><line x1=\"88.0\" y1=\"182.0\" x2=\"88.0\" y2=\"76.8\" stroke=\"#000\" stroke-width=\"1.1\"/><path d=\"M 88.0 76.8 L 91.7 85.0 L 84.3 85.0 z\" fill=\"#000\"/><text x=\"88.0\" y=\"70.8\" font-size=\"12.5\" text-anchor=\"middle\">z</text><text x=\"78.0\" y=\"196.0\" font-size=\"12.5\" text-anchor=\"middle\">O</text><line x1=\"89.2\" y1=\"147.4\" x2=\"89.2\" y2=\"191.6\" stroke=\"#000\" stroke-width=\"0.9\" stroke-dasharray=\"4 3\"/><line x1=\"125.2\" y1=\"108.7\" x2=\"125.2\" y2=\"210.1\" stroke=\"#000\" stroke-width=\"0.9\" stroke-dasharray=\"4 3\"/><line x1=\"89.2\" y1=\"147.4\" x2=\"125.2\" y2=\"108.7\" stroke=\"#000\" stroke-width=\"1.6\"/><path d=\"M 125.2 108.7 L 122.3 117.2 L 116.9 112.2 z\" fill=\"#000\"/><line x1=\"125.2\" y1=\"108.7\" x2=\"146.8\" y2=\"233.5\" stroke=\"#000\" stroke-width=\"1.6\"/><path d=\"M 146.8 233.5 L 141.7 226.0 L 149.0 224.8 z\" fill=\"#000\"/><circle cx=\"89.2\" cy=\"147.4\" r=\"2.8\" fill=\"#000\"/><circle cx=\"125.2\" cy=\"108.7\" r=\"2.8\" fill=\"#000\"/><circle cx=\"146.8\" cy=\"233.5\" r=\"2.8\" fill=\"#000\"/><text x=\"77.2\" y=\"149.4\" font-size=\"12.5\" text-anchor=\"middle\">A</text><text x=\"131.2\" y=\"98.7\" font-size=\"12.5\" text-anchor=\"start\">điểm đổi hướng</text><text x=\"158.8\" y=\"237.5\" font-size=\"12.5\" text-anchor=\"start\">B</text><text x=\"219.3\" y=\"219.2\" font-size=\"12.5\" text-anchor=\"middle\">mặt đất (Oxy)</text></svg></div>","ans":"926","sol":"Giai đoạn 1: cao độ 3 + 2t = 8 cho t = 2,5; điểm đổi hướng (20 + 250; 30 + 500; 8) = (270; 530; 8). Giai đoạn 2: cao độ 8 − 4s = 0 cho s = 2; B = (270 + 300; 530 + 200; 0) = (570; 730; 0). OB = √(570² + 730²) = √857800 ≈ 926,17, làm tròn 926 km.","tag":"Chuyển động Oxyz hai giai đoạn (máy bay vận chuyển)"},{"type":"tln","q":"Một cơ sở sản xuất nhận đơn hàng sản xuất 12000 đôi giày. Mỗi máy đóng giày sản xuất được 40 đôi giày trong một giờ. Chi phí lắp đặt là 150 nghìn đồng cho mỗi máy, và tiền trả cho người giám sát toàn bộ quá trình sản xuất là 240 nghìn đồng một giờ (sản xuất hoàn toàn tự động sau khi lắp đặt). Số máy xưởng nên sử dụng để tổng chi phí thấp nhất là bao nhiêu?","ans":"22","sol":"Dùng n máy: thời gian sản xuất 12000/(40n) = 300/n giờ. Tổng chi phí (nghìn đồng) C(n) = 150n + 240·(300/n) = 150n + 72000/n. Theo AM–GM/đạo hàm, cực tiểu liên tục tại n = √480 ≈ 21,9; n nguyên nên so hai giá trị kề: C(21) ≈ 6578,6; C(22) ≈ 6572,7; C(23) ≈ 6580,4. Vậy n = 22 máy (hai tầng: lập hàm rồi xử lý điều kiện nguyên).","tag":"Tối ưu sản xuất (điều kiện nguyên) — sản xuất giày"},{"type":"tln","q":"Người ta làm một thùng chứa bằng tôn, dạng hình trụ không có nắp, thể tích của thùng là 27π m³. Diện tích tôn ít nhất cần dùng để làm thùng là bao nhiêu mét vuông? (kết quả làm tròn đến hàng phần mười)<div class=\"fig\"><svg width=\"330\" height=\"240\" viewBox=\"0 0 330 240\" xmlns=\"http://www.w3.org/2000/svg\"><ellipse cx=\"160\" cy=\"78\" rx=\"78\" ry=\"24\" fill=\"none\" stroke=\"#000\" stroke-width=\"1.3\"/><path d=\"M 82 78 L 82 196 A 78 24 0 0 0 238 196 L 238 78\" fill=\"none\" stroke=\"#000\" stroke-width=\"1.3\"/><path d=\"M 82 196 A 78 24 0 0 1 238 196\" fill=\"none\" stroke=\"#000\" stroke-width=\"0.9\" stroke-dasharray=\"4 3\"/><line x1=\"160.0\" y1=\"78.0\" x2=\"238.0\" y2=\"78.0\" stroke=\"#000\" stroke-width=\"1.0\"/><circle cx=\"160.0\" cy=\"78.0\" r=\"2.8\" fill=\"#000\"/><text x=\"199.0\" y=\"71.0\" font-size=\"12.5\" text-anchor=\"middle\">r</text><text x=\"254.0\" y=\"141.0\" font-size=\"12.5\" text-anchor=\"middle\">h</text><text x=\"160.0\" y=\"42.0\" font-size=\"12.5\" text-anchor=\"middle\">không nắp</text></svg></div>","ans":"84,8","sol":"Gọi bán kính đáy r, chiều cao h: πr²h = 27π → h = 27/r². Diện tích tôn (đáy + mặt xung quanh, không nắp): S = πr² + 2πrh = πr² + 54π/r. S′ = 2πr − 54π/r² = 0 → r³ = 27 → r = 3, h = 3. S_min = 9π + 18π = 27π ≈ 84,8 m².","tag":"Tối ưu hình học — hình trụ không nắp"},{"type":"tln","q":"Cho hình chóp S.ABCD có đáy ABCD là hình vuông cạnh 2, SA vuông góc với mặt phẳng đáy và SA = 3. Gọi M là trung điểm của cạnh SD. Tích vô hướng của hai vectơ AM và BC bằng bao nhiêu?<div class=\"fig\"><svg width=\"330\" height=\"250\" viewBox=\"0 0 330 250\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"135.0\" y1=\"200.0\" x2=\"227.5\" y2=\"210.9\" stroke=\"#000\" stroke-width=\"1.2\"/><line x1=\"227.5\" y1=\"210.9\" x2=\"167.6\" y2=\"243.5\" stroke=\"#000\" stroke-width=\"1.2\"/><line x1=\"167.6\" y1=\"243.5\" x2=\"75.2\" y2=\"232.6\" stroke=\"#000\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\"/><line x1=\"75.2\" y1=\"232.6\" x2=\"135.0\" y2=\"200.0\" stroke=\"#000\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\"/><line x1=\"135.0\" y1=\"77.6\" x2=\"135.0\" y2=\"200.0\" stroke=\"#000\" stroke-width=\"1.2\"/><line x1=\"135.0\" y1=\"77.6\" x2=\"227.5\" y2=\"210.9\" stroke=\"#000\" stroke-width=\"1.2\"/><line x1=\"135.0\" y1=\"77.6\" x2=\"167.6\" y2=\"243.5\" stroke=\"#000\" stroke-width=\"1.2\"/><line x1=\"135.0\" y1=\"77.6\" x2=\"75.2\" y2=\"232.6\" stroke=\"#000\" stroke-width=\"1.2\"/><line x1=\"135.0\" y1=\"200.0\" x2=\"105.1\" y2=\"155.1\" stroke=\"#000\" stroke-width=\"1.6\"/><path d=\"M 105.1 155.1 L 112.7 159.9 L 106.6 164.0 z\" fill=\"#000\"/><line x1=\"227.5\" y1=\"210.9\" x2=\"167.6\" y2=\"243.5\" stroke=\"#000\" stroke-width=\"1.6\"/><path d=\"M 167.6 243.5 L 173.1 236.4 L 176.6 242.8 z\" fill=\"#000\"/><circle cx=\"105.1\" cy=\"155.1\" r=\"2.8\" fill=\"#000\"/><text x=\"135.0\" y=\"69.6\" font-size=\"12.5\" text-anchor=\"middle\">S</text><text x=\"123.0\" y=\"212.0\" font-size=\"12.5\" text-anchor=\"middle\">A</text><text x=\"237.5\" y=\"224.9\" font-size=\"12.5\" text-anchor=\"middle\">B</text><text x=\"175.6\" y=\"257.5\" font-size=\"12.5\" text-anchor=\"middle\">C</text><text x=\"63.2\" y=\"246.6\" font-size=\"12.5\" text-anchor=\"middle\">D</text><text x=\"91.1\" y=\"153.1\" font-size=\"12.5\" text-anchor=\"middle\">M</text></svg></div>","ans":"2","sol":"Đặt A(0; 0; 0), B(2; 0; 0), C(2; 2; 0), D(0; 2; 0), S(0; 0; 3). M là trung điểm SD nên M(0; 1; 3/2). AM = (0; 1; 3/2), BC = (0; 2; 0). Tích vô hướng = 0·0 + 1·2 + (3/2)·0 = 2.","tag":"Tích vô hướng trong hình chóp"},{"type":"tln","q":"Một trạm quan trắc đặt hệ tọa độ Oxyz với mặt phẳng (Oxy) là mặt đất. Đầu cần của một cần cẩu tháp ở vị trí T(a; b; c), biết OT = 20, góc giữa OT và trục Oz bằng 60°, và góc giữa hình chiếu của OT xuống mặt phẳng (Oxy) với trục Oy bằng 30°. Giá trị của biểu thức T = a + b + c bằng bao nhiêu? (kết quả làm tròn đến hàng phần mười)<div class=\"fig\"><svg width=\"340\" height=\"250\" viewBox=\"0 0 340 250\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"120.0\" y1=\"195.0\" x2=\"40.8\" y2=\"238.2\" stroke=\"#000\" stroke-width=\"1.1\"/><path d=\"M 40.8 238.2 L 46.3 231.0 L 49.8 237.5 z\" fill=\"#000\"/><text x=\"38.8\" y=\"252.2\" font-size=\"12.5\" text-anchor=\"middle\">x</text><line x1=\"120.0\" y1=\"195.0\" x2=\"242.4\" y2=\"209.4\" stroke=\"#000\" stroke-width=\"1.1\"/><path d=\"M 242.4 209.4 L 233.8 212.1 L 234.7 204.8 z\" fill=\"#000\"/><text x=\"250.4\" y=\"213.4\" font-size=\"12.5\" text-anchor=\"middle\">y</text><line x1=\"120.0\" y1=\"195.0\" x2=\"120.0\" y2=\"62.5\" stroke=\"#000\" stroke-width=\"1.1\"/><path d=\"M 120.0 62.5 L 123.7 70.7 L 116.3 70.7 z\" fill=\"#000\"/><text x=\"120.0\" y=\"56.5\" font-size=\"12.5\" text-anchor=\"middle\">z</text><text x=\"110.0\" y=\"209.0\" font-size=\"12.5\" text-anchor=\"middle\">O</text><line x1=\"120.0\" y1=\"195.0\" x2=\"170.4\" y2=\"129.0\" stroke=\"#000\" stroke-width=\"1.7\"/><line x1=\"170.4\" y1=\"129.0\" x2=\"170.4\" y2=\"225.0\" stroke=\"#000\" stroke-width=\"0.9\" stroke-dasharray=\"4 3\"/><line x1=\"120.0\" y1=\"195.0\" x2=\"170.4\" y2=\"225.0\" stroke=\"#000\" stroke-width=\"1.1\"/><line x1=\"170.4\" y1=\"225.0\" x2=\"206.7\" y2=\"205.2\" stroke=\"#000\" stroke-width=\"0.9\" stroke-dasharray=\"4 3\"/><line x1=\"170.4\" y1=\"129.0\" x2=\"120.0\" y2=\"99.0\" stroke=\"#000\" stroke-width=\"0.9\" stroke-dasharray=\"4 3\"/><circle cx=\"170.4\" cy=\"129.0\" r=\"2.8\" fill=\"#000\"/><circle cx=\"170.4\" cy=\"225.0\" r=\"2.8\" fill=\"#000\"/><circle cx=\"206.7\" cy=\"205.2\" r=\"2.8\" fill=\"#000\"/><circle cx=\"120.0\" cy=\"99.0\" r=\"2.8\" fill=\"#000\"/><text x=\"182.4\" y=\"125.0\" font-size=\"12.5\" text-anchor=\"middle\">T</text><text x=\"180.4\" y=\"239.0\" font-size=\"12.5\" text-anchor=\"middle\">N</text><text x=\"212.7\" y=\"221.2\" font-size=\"12.5\" text-anchor=\"middle\">B</text><text x=\"108.0\" y=\"103.0\" font-size=\"12.5\" text-anchor=\"middle\">C</text><text x=\"132.6\" y=\"127.5\" font-size=\"12.5\" text-anchor=\"middle\">60°</text><text x=\"142.1\" y=\"219.8\" font-size=\"12.5\" text-anchor=\"middle\">30°</text></svg></div>","ans":"33,7","sol":"Chiếu hai tầng: c = OT·cos60° = 10; độ dài hình chiếu xuống mặt đất = OT·sin60° = 10√3. Hình chiếu tạo góc 30° với Oy nên b = 10√3·cos30° = 15 và a = 10√3·sin30° = 5√3 ≈ 8,66. T = 5√3 + 15 + 10 ≈ 33,66, làm tròn 33,7.","tag":"Tọa độ từ độ dài + hai góc (chiếu hai tầng, cần cẩu tháp)"}]},{"code":220,"level":"Loạt chuẩn 318 · Đề 4 — Đỉnh loạt, vận dụng cao","tn":[{"type":"tn","q":"Trong không gian Oxyz, cho hai điểm A(2; −1; 4) và B(−4; 3; −2). Điểm B′ đối xứng với B qua A có tọa độ là","correct":"(8; −5; 10)","dist":["(8; 5; 10)","(−8; −5; 10)","(−1; 1; 1)"],"sol":"B′ đối xứng với B qua A nên A là trung điểm của BB′: B′ = 2A − B = (4+4; −2−3; 8+2) = (8; −5; 10).","tag":"Oxyz tọa độ — điểm đối xứng","opts":["(8; 5; 10)","(8; −5; 10)","(−8; −5; 10)","(−1; 1; 1)"],"ans":1},{"type":"tn","q":"Trong không gian Oxyz, cho a = (2; 1; 4), b = (1; −2; −4). Độ dài của vectơ v = 2a − b bằng","correct":"13","dist":["√133","15","11"],"sol":"2a − b = (4−1; 2+2; 8+4) = (3; 4; 12), nên |v| = √(9+16+144) = √169 = 13.","tag":"Độ dài vectơ tổ hợp","opts":["13","√133","15","11"],"ans":0},{"type":"tn","q":"Cho hàm số y = (x² + 2x − 1)/(x + 1). Mệnh đề nào sau đây đúng?","correct":"Đồ thị hàm số có tiệm cận đứng x = −1 và tiệm cận xiên y = x + 1.","dist":["Đồ thị hàm số có tiệm cận đứng x = 1.","Đồ thị hàm số có tiệm cận ngang y = x.","Đồ thị hàm số không có tiệm cận."],"sol":"Chia đa thức: (x² + 2x − 1) = (x + 1)(x + 1) − 2 nên y = x + 1 − 2/(x + 1). Mẫu bằng 0 tại x = −1 (tiệm cận đứng); phần dư → 0 khi x → ±∞ nên tiệm cận xiên là y = x + 1, không có tiệm cận ngang.","tag":"Tiệm cận đứng và xiên","opts":["Đồ thị hàm số có tiệm cận đứng x = 1.","Đồ thị hàm số có tiệm cận ngang y = x.","Đồ thị hàm số có tiệm cận đứng x = −1 và tiệm cận xiên y = x + 1.","Đồ thị hàm số không có tiệm cận."],"ans":2},{"type":"tn","q":"Cho hàm số y = f(x) có bảng xét dấu đạo hàm như sau:<table class=\"data bbt\"><colgroup><col style=\"width:9.00%\"/><col style=\"width:6.00%\"/><col style=\"width:15.25%\"/><col style=\"width:6.00%\"/><col style=\"width:15.25%\"/><col style=\"width:6.00%\"/><col style=\"width:15.25%\"/><col style=\"width:6.00%\"/><col style=\"width:15.25%\"/><col style=\"width:6.00%\"/></colgroup><tr><td><i>x</i></td><td>−∞</td><td></td><td>−1</td><td></td><td>2</td><td></td><td>4</td><td></td><td>+∞</td></tr><tr><td><i>f′(x)</i></td><td></td><td>+</td><td>0</td><td>−</td><td>0</td><td>−</td><td>0</td><td>+</td><td></td></tr></table>Số điểm cực trị của hàm số đã cho là","correct":"2","dist":["4","3","1"],"sol":"Cực trị chỉ xuất hiện nơi f′ đổi dấu: tại x = −1 (+ sang −, cực đại) và x = 4 (− sang +, cực tiểu). Tại x = 2 đạo hàm bằng 0 nhưng không đổi dấu nên không phải cực trị. Có 2 điểm cực trị.","tag":"Cực trị từ bảng xét dấu — bẫy không đổi dấu","opts":["4","3","1","2"],"ans":3},{"type":"tn","q":"Trong không gian Oxyz, hình chiếu vuông góc của điểm M(4; −2; 7) trên mặt phẳng (Oxz) là điểm","correct":"(4; 0; 7)","dist":["(4; −2; 0)","(0; −2; 7)","(4; 0; 0)"],"sol":"Chiếu lên (Oxz) thì giữ nguyên x và z, tung độ thành 0: (4; 0; 7).","tag":"Hình chiếu điểm lên mặt phẳng tọa độ","opts":["(4; 0; 7)","(4; −2; 0)","(0; −2; 7)","(4; 0; 0)"],"ans":0},{"type":"tn","q":"Cho hình hộp ABCD.A′B′C′D′. Mệnh đề nào sau đây đúng?","correct":"AB + AD + AA′ = AC′ (theo vectơ)","dist":["AB + AD + AA′ = AB′ (theo vectơ)","AB + AD + AA′ = AC (theo vectơ)","AB + AD + AA′ = CA′ (theo vectơ)"],"sol":"Quy tắc hình hộp: tổng ba vectơ cùng xuất phát từ một đỉnh của hình hộp bằng vectơ đường chéo chính của hình hộp xuất phát từ đỉnh đó: AB + AD + AA′ = AC′.","tag":"Quy tắc hình hộp","opts":["AB + AD + AA′ = AB′ (theo vectơ)","AB + AD + AA′ = AC′ (theo vectơ)","AB + AD + AA′ = AC (theo vectơ)","AB + AD + AA′ = CA′ (theo vectơ)"],"ans":1},{"type":"tn","q":"Hàm số nào dưới đây có bảng biến thiên như sau?<table class=\"data bbt\"><colgroup><col style=\"width:9.00%\"/><col style=\"width:6.00%\"/><col style=\"width:15.25%\"/><col style=\"width:6.00%\"/><col style=\"width:15.25%\"/><col style=\"width:6.00%\"/><col style=\"width:15.25%\"/><col style=\"width:6.00%\"/><col style=\"width:15.25%\"/><col style=\"width:6.00%\"/></colgroup><tr><td><i>x</i></td><td>−∞</td><td></td><td>−1</td><td></td><td>0</td><td></td><td>1</td><td></td><td>+∞</td></tr><tr><td><i>f′(x)</i></td><td></td><td>−</td><td>0</td><td>+</td><td>0</td><td>−</td><td>0</td><td>+</td><td></td></tr><tr><td><i>f(x)</i></td><td>+∞</td><td>↘</td><td>0</td><td>↗</td><td>1</td><td>↘</td><td>0</td><td>↗</td><td>+∞</td></tr></table>","correct":"y = x⁴ − 2x² + 1","dist":["y = −x⁴ + 2x² − 1","y = x⁴ − 2x² − 1","y = x⁴ + 2x² + 1"],"sol":"y = x⁴ − 2x² + 1 có y′ = 4x³ − 4x = 4x(x−1)(x+1), đổi dấu đúng thứ tự −, +, −, + qua −1, 0, 1; y(−1) = 0, y(0) = 1, y(1) = 0 và y → +∞ ở hai đầu. Các hàm còn lại sai ở giá trị tại 0 hoặc ở giới hạn hai đầu.","tag":"Nhận dạng hàm trùng phương từ BBT","opts":["y = x⁴ − 2x² + 1","y = −x⁴ + 2x² − 1","y = x⁴ − 2x² − 1","y = x⁴ + 2x² + 1"],"ans":0},{"type":"tn","q":"Cho hàm số y = (2x − 1)/(x + 1). Mệnh đề nào sau đây đúng về đồ thị của hàm số?","correct":"Đồ thị cắt trục Oy tại điểm (0; −1).","dist":["Đồ thị cắt trục Ox tại điểm (−1/2; 0).","Đồ thị có tiệm cận ngang y = 1.","Đồ thị có tiệm cận đứng x = 1."],"sol":"Tại x = 0: y = −1 nên đồ thị cắt Oy tại (0; −1). Cắt Ox tại (1/2; 0) chứ không phải (−1/2; 0); tiệm cận ngang là y = 2; tiệm cận đứng là x = −1.","tag":"Đọc đồ thị hàm phân thức","opts":["Đồ thị cắt trục Ox tại điểm (−1/2; 0).","Đồ thị có tiệm cận ngang y = 1.","Đồ thị cắt trục Oy tại điểm (0; −1).","Đồ thị có tiệm cận đứng x = 1."],"ans":2},{"type":"tn","q":"Hàm số y = (ln x)/x đạt cực đại tại điểm","correct":"x = e","dist":["x = 1","x = 1/e","x = √e"],"sol":"Trên (0; +∞), y′ = (1 − ln x)/x². y′ = 0 ⇔ x = e; y′ đổi dấu từ + sang − tại x = e nên hàm số đạt cực đại tại x = e.","tag":"Cực trị hàm chứa ln","opts":["x = 1","x = 1/e","x = √e","x = e"],"ans":3},{"type":"tn","q":"Cho hàm số y = f(x) liên tục trên đoạn [−3; 2] và có bảng biến thiên: f(−3) = −5, hàm số đồng biến tới f(−1) = 4, nghịch biến xuống f(1) = −2, rồi đồng biến tới f(2) = 1. Giá trị nhỏ nhất của hàm số trên đoạn [−3; 2] bằng","correct":"−5","dist":["−2","−1","−4"],"sol":"So sánh mọi giá trị ứng viên: f(−3) = −5, f(−1) = 4, f(1) = −2, f(2) = 1. Giá trị nhỏ nhất là −5, đạt tại đầu mút x = −3 — cực tiểu địa phương −2 không phải giá trị nhỏ nhất toàn cục.","tag":"GTNN trên đoạn — bẫy cực tiểu địa phương","opts":["−2","−5","−1","−4"],"ans":1},{"type":"tn","q":"Một mẫu số liệu ghép nhóm về thời gian (phút) có bảng: [10; 20): 5; [20; 30): 10; [30; 40): 15; [40; 50): 10. Phương sai của mẫu số liệu ghép nhóm này bằng","correct":"93,75","dist":["90,25","96,15","85,75"],"sol":"Giá trị đại diện: 15, 25, 35, 45; n = 40; trung bình x̄ = (15·5 + 25·10 + 35·15 + 45·10)/40 = 32,5. Phương sai s² = [5(15−32,5)² + 10(25−32,5)² + 15(35−32,5)² + 10(45−32,5)²]/40 = 3750/40 = 93,75. (96,15 là bẫy chia cho n − 1.)","tag":"Phương sai số liệu ghép nhóm","opts":["90,25","96,15","85,75","93,75"],"ans":3},{"type":"tn","q":"Giá trị lớn nhất của hàm số f(x) = −x³ + 3x² + 9x − 2 trên đoạn [0; 4] bằng","correct":"25","dist":["18","20","29"],"sol":"f′(x) = −3x² + 6x + 9 = −3(x − 3)(x + 1); trên [0; 4] chỉ nhận x = 3. f(0) = −2, f(3) = 25, f(4) = 18. Giá trị lớn nhất là 25.","tag":"GTLN hàm bậc ba trên đoạn","opts":["18","20","25","29"],"ans":2}],"ds":[{"type":"ds","title":"Cho hàm số y = x³ − 3x² − 9x + 2 trên đoạn [−1; 3]. Xét các phát biểu sau:","items":[["y′ = 3x² − 6x − 9.",true,"Đạo hàm trực tiếp: y′ = 3x² − 6x − 9. Đúng."],["Hàm số đồng biến trên khoảng (−1; 3).",false,"y′ = 3(x − 3)(x + 1) ≤ 0 trên [−1; 3] nên hàm số nghịch biến trên đoạn này, không đồng biến. Sai."],["y(2) = −10.",false,"y(2) = 8 − 12 − 18 + 2 = −20, không phải −10. Sai."],["Giá trị nhỏ nhất của hàm số trên đoạn [−1; 3] bằng −25.",true,"Hàm nghịch biến trên [−1; 3] nên giá trị nhỏ nhất đạt tại x = 3: y(3) = 27 − 27 − 27 + 2 = −25. Đúng."]],"tag":"Hàm số · Khảo sát"},{"type":"ds","title":"Một cửa hàng bán đồ thể thao trực tuyến ghi nhận doanh số (đơn vị: triệu đồng) trong 10 tuần đầu mở bán theo hàm số D(t) = −t³ + 9t² + 21t + 5, với t là số tuần kể từ khi mở bán, 0 ≤ t ≤ 10. Xét các phát biểu sau:","items":[["D′(t) = −3t² + 18t + 21.",true,"Đạo hàm trực tiếp từng hạng tử. Đúng."],["Phương trình D′(t) = 0 có đúng một nghiệm thuộc [0; 10] là t = 7.",true,"D′(t) = −3(t − 7)(t + 1) = 0 ⇔ t = 7 hoặc t = −1; chỉ t = 7 thuộc [0; 10]. Đúng."],["Doanh số đồng biến trên toàn bộ khoảng [0; 10].",false,"D′ &gt; 0 trên (0; 7) nhưng D′ &lt; 0 trên (7; 10): doanh số tăng trong 7 tuần đầu rồi giảm, không đồng biến trên toàn khoảng. Sai."],["Doanh số tuần thứ 10 cao hơn doanh số cao nhất ở tuần thứ 7.",false,"D(7) = −343 + 441 + 147 + 5 = 250 (mức cao nhất), còn D(10) = −1000 + 900 + 210 + 5 = 115 &lt; 250. Sai."]],"tag":"Hàm số · Thực tiễn"},{"type":"ds","title":"Cho hàm số y = x³ − 6x² + 12x − 5. Xét các phát biểu sau:","items":[["y′ = 3(x − 2)².",true,"y′ = 3x² − 12x + 12 = 3(x² − 4x + 4) = 3(x − 2)². Đúng."],["Hàm số có hai điểm cực trị.",false,"y′ = 3(x − 2)² ≥ 0 và không đổi dấu khi qua x = 2, nên hàm số không có điểm cực trị nào. Sai."],["Đồ thị hàm số có tâm đối xứng là điểm I(2; 3).",true,"Điểm uốn tại x = 2 (nơi y′′ = 6x − 12 đổi dấu), y(2) = 8 − 24 + 24 − 5 = 3. Đồ thị hàm bậc ba đối xứng qua điểm uốn I(2; 3). Đúng."],["Đồ thị hàm số cắt trục Ox tại điểm có hoành độ x = 2.",false,"Tại x = 2, y = 3 ≠ 0 nên đồ thị không cắt Ox tại x = 2. Sai."]],"tag":"Hàm số · Khảo sát"},{"type":"ds","title":"Trong không gian Oxyz, cho ba điểm A(1; 0; 2), B(3; 2; 0), C(0; 1; 4). Xét các phát biểu sau:","items":[["Vectơ AB = (2; 2; −2), vectơ AC = (−1; 1; 2) và tích vô hướng AB·AC = −4.",true,"AB·AC = 2·(−1) + 2·1 + (−2)·2 = −2 + 2 − 4 = −4. Đúng."],["cos(AB, AC) = √2/3.",false,"|AB| = 2√3, |AC| = √6 nên cos = −4/(2√3·√6) = −√2/3 — thiếu dấu âm. Sai."],["Diện tích hình bình hành dựng trên hai vectơ AB và AC bằng 2√14.",true,"AB × AC = (6; −2; 4), độ dài = √(36 + 4 + 16) = √56 = 2√14, đúng bằng diện tích hình bình hành. Đúng."],["AB = 2√3 và AC = √6.",true,"|AB| = √(4 + 4 + 4) = √12 = 2√3; |AC| = √(1 + 1 + 4) = √6. Đúng."]],"tag":"Vectơ · Oxyz"}],"tln":[{"type":"tln","q":"Giá trị nhỏ nhất của hàm số f(x) = (ln x)² − 4 ln x + 3 trên khoảng (0; +∞) bằng bao nhiêu?","ans":"−1","sol":"Đặt t = ln x (t ∈ ℝ), f = t² − 4t + 3 = (t − 2)² − 1 ≥ −1. Dấu bằng khi ln x = 2, tức x = e². Vậy GTNN bằng −1.","tag":"Cực trị hàm logarit — đổi biến"},{"type":"tln","q":"Trong không gian Oxyz (đơn vị tọa độ là mét), một máy bay mô hình xuất phát từ điểm A(6; 2; 3) và bay theo hướng v₁ = (2; 2; 1) (đơn vị: mét/phút). Khi đạt độ cao z = 8, máy bay đổi sang hướng v₂ = (10; 3; −4) và bay thẳng cho tới khi chạm mặt đất (mặt phẳng (Oxy)). Khoảng cách từ điểm chạm đất đến gốc tọa độ O bằng bao nhiêu mét? (làm tròn đến hàng đơn vị)<div class=\"fig\"><svg width=\"340\" height=\"245\" viewBox=\"0 0 340 245\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"88.0,182.0 10.8,224.1 147.8,240.2 225.0,198.1\" fill=\"none\" stroke=\"#000\" stroke-width=\"0.9\" stroke-dasharray=\"5 4\"/><line x1=\"88.0\" y1=\"182.0\" x2=\"25.1\" y2=\"216.3\" stroke=\"#000\" stroke-width=\"1.1\"/><path d=\"M 25.1 216.3 L 30.5 209.2 L 34.1 215.6 z\" fill=\"#000\"/><text x=\"23.1\" y=\"230.3\" font-size=\"12.5\" text-anchor=\"middle\">x</text><line x1=\"88.0\" y1=\"182.0\" x2=\"185.2\" y2=\"193.4\" stroke=\"#000\" stroke-width=\"1.1\"/><path d=\"M 185.2 193.4 L 176.6 196.1 L 177.5 188.8 z\" fill=\"#000\"/><text x=\"193.2\" y=\"197.4\" font-size=\"12.5\" text-anchor=\"middle\">y</text><line x1=\"88.0\" y1=\"182.0\" x2=\"88.0\" y2=\"76.8\" stroke=\"#000\" stroke-width=\"1.1\"/><path d=\"M 88.0 76.8 L 91.7 85.0 L 84.3 85.0 z\" fill=\"#000\"/><text x=\"88.0\" y=\"70.8\" font-size=\"12.5\" text-anchor=\"middle\">z</text><text x=\"78.0\" y=\"196.0\" font-size=\"12.5\" text-anchor=\"middle\">O</text><line x1=\"89.2\" y1=\"147.4\" x2=\"89.2\" y2=\"191.6\" stroke=\"#000\" stroke-width=\"0.9\" stroke-dasharray=\"4 3\"/><line x1=\"125.2\" y1=\"108.7\" x2=\"125.2\" y2=\"210.1\" stroke=\"#000\" stroke-width=\"0.9\" stroke-dasharray=\"4 3\"/><line x1=\"89.2\" y1=\"147.4\" x2=\"125.2\" y2=\"108.7\" stroke=\"#000\" stroke-width=\"1.6\"/><path d=\"M 125.2 108.7 L 122.3 117.2 L 116.9 112.2 z\" fill=\"#000\"/><line x1=\"125.2\" y1=\"108.7\" x2=\"146.8\" y2=\"233.5\" stroke=\"#000\" stroke-width=\"1.6\"/><path d=\"M 146.8 233.5 L 141.7 226.0 L 149.0 224.8 z\" fill=\"#000\"/><circle cx=\"89.2\" cy=\"147.4\" r=\"2.8\" fill=\"#000\"/><circle cx=\"125.2\" cy=\"108.7\" r=\"2.8\" fill=\"#000\"/><circle cx=\"146.8\" cy=\"233.5\" r=\"2.8\" fill=\"#000\"/><text x=\"77.2\" y=\"149.4\" font-size=\"12.5\" text-anchor=\"middle\">A</text><text x=\"131.2\" y=\"98.7\" font-size=\"12.5\" text-anchor=\"start\">điểm đổi hướng</text><text x=\"158.8\" y=\"237.5\" font-size=\"12.5\" text-anchor=\"start\">điểm chạm đất</text><text x=\"219.3\" y=\"219.2\" font-size=\"12.5\" text-anchor=\"middle\">mặt đất (Oxy)</text></svg></div>","ans":"40","sol":"Giai đoạn 1: z = 3 + t = 8 → t = 5 phút; điểm đổi hướng (6 + 10; 2 + 10; 8) = (16; 12; 8). Giai đoạn 2: z = 8 − 4s = 0 → s = 2 phút; điểm chạm đất (16 + 20; 12 + 6; 0) = (36; 18; 0). Khoảng cách tới O: √(36² + 18²) = √1620 ≈ 40,25 → 40 mét.","tag":"Chuyển động Oxyz hai giai đoạn — máy bay mô hình"},{"type":"tln","q":"Một cơ sở đóng chai nhận đơn sản xuất 4800 chai nước. Mỗi máy đóng chai sản xuất được 30 chai trong một giờ. Chi phí lắp đặt là 200 nghìn đồng cho mỗi máy; khi sản xuất, xưởng phải trả người giám sát 180 nghìn đồng mỗi giờ (sản xuất hoàn toàn tự động sau khi lắp đặt). Cơ sở nên dùng bao nhiêu máy để tổng chi phí là thấp nhất?","ans":"12","sol":"Gọi x là số máy đóng chai. Thời gian sản xuất: 4800/(30x) = 160/x giờ. Tổng chi phí (nghìn đồng): C(x) = 200x + 180·(160/x) = 200x + 28800/x. C′(x) = 200 − 28800/x² = 0 ⇔ x² = 144 ⇔ x = 12 (x nguyên dương nên nhận luôn). Dùng 12 máy.","tag":"Tối ưu sản xuất — số máy đóng chai"},{"type":"tln","q":"Người ta làm một kho chứa mini bằng tôn, dạng hình hộp chữ nhật có nắp đậy, đáy là hình vuông, thể tích bằng 54 m³. Giá tôn làm các mặt bên là 50 nghìn đồng mỗi mét vuông; giá tôn làm đáy và nắp là 100 nghìn đồng mỗi mét vuông. Số tiền ít nhất để làm được kho như trên là bao nhiêu nghìn đồng? (kết quả làm tròn đến hàng đơn vị)<div class=\"fig\"><svg width=\"330\" height=\"240\" viewBox=\"0 0 330 240\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"150.0\" y1=\"185.0\" x2=\"226.5\" y2=\"194.0\" stroke=\"#000\" stroke-width=\"1.2\"/><line x1=\"226.5\" y1=\"194.0\" x2=\"177.0\" y2=\"221.0\" stroke=\"#000\" stroke-width=\"1.2\"/><line x1=\"177.0\" y1=\"221.0\" x2=\"100.5\" y2=\"212.0\" stroke=\"#000\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\"/><line x1=\"100.5\" y1=\"212.0\" x2=\"150.0\" y2=\"185.0\" stroke=\"#000\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\"/><line x1=\"150.0\" y1=\"185.0\" x2=\"150.0\" y2=\"107.0\" stroke=\"#000\" stroke-width=\"1.2\"/><line x1=\"226.5\" y1=\"194.0\" x2=\"226.5\" y2=\"116.0\" stroke=\"#000\" stroke-width=\"1.2\"/><line x1=\"177.0\" y1=\"221.0\" x2=\"177.0\" y2=\"143.0\" stroke=\"#000\" stroke-width=\"1.2\"/><line x1=\"100.5\" y1=\"212.0\" x2=\"100.5\" y2=\"134.0\" stroke=\"#000\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\"/><line x1=\"150.0\" y1=\"107.0\" x2=\"226.5\" y2=\"116.0\" stroke=\"#000\" stroke-width=\"1.2\"/><line x1=\"226.5\" y1=\"116.0\" x2=\"177.0\" y2=\"143.0\" stroke=\"#000\" stroke-width=\"1.2\"/><line x1=\"177.0\" y1=\"143.0\" x2=\"100.5\" y2=\"134.0\" stroke=\"#000\" stroke-width=\"1.2\"/><line x1=\"100.5\" y1=\"134.0\" x2=\"150.0\" y2=\"107.0\" stroke=\"#000\" stroke-width=\"1.2\"/><line x1=\"150.0\" y1=\"107.0\" x2=\"177.0\" y2=\"143.0\" stroke=\"#000\" stroke-width=\"0.9\" stroke-dasharray=\"4 3\"/><text x=\"188.2\" y=\"203.0\" font-size=\"12.5\" text-anchor=\"middle\">x</text><text x=\"215.8\" y=\"215.5\" font-size=\"12.5\" text-anchor=\"middle\">x</text><text x=\"242.5\" y=\"159.0\" font-size=\"12.5\" text-anchor=\"middle\">h</text></svg></div>","ans":"5400","sol":"Gọi cạnh đáy x (m), chiều cao h: x²h = 54 → h = 54/x². Tiền (nghìn đồng) C = 50·(4xh) + 100·(2x²) = 10800/x + 200x². C′ = −10800/x² + 400x = 0 → x³ = 27 → x = 3, h = 6. C_min = 10800/3 + 200·9 = 3600 + 1800 = 5400 nghìn đồng.","tag":"Tối ưu hình học có nắp — hai mức giá"},{"type":"tln","q":"Cho hình chóp S.ABCD có đáy ABCD là hình vuông cạnh 2, SA vuông góc với mặt phẳng đáy và SA = 3. Gọi M là trung điểm của SD. Tích vô hướng BM·AC (theo vectơ) bằng bao nhiêu?<div class=\"fig\"><svg width=\"330\" height=\"250\" viewBox=\"0 0 330 250\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"135.0\" y1=\"200.0\" x2=\"227.5\" y2=\"210.9\" stroke=\"#000\" stroke-width=\"1.2\"/><line x1=\"227.5\" y1=\"210.9\" x2=\"167.6\" y2=\"243.5\" stroke=\"#000\" stroke-width=\"1.2\"/><line x1=\"167.6\" y1=\"243.5\" x2=\"75.2\" y2=\"232.6\" stroke=\"#000\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\"/><line x1=\"75.2\" y1=\"232.6\" x2=\"135.0\" y2=\"200.0\" stroke=\"#000\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\"/><line x1=\"135.0\" y1=\"77.6\" x2=\"135.0\" y2=\"200.0\" stroke=\"#000\" stroke-width=\"1.2\"/><line x1=\"135.0\" y1=\"77.6\" x2=\"227.5\" y2=\"210.9\" stroke=\"#000\" stroke-width=\"1.2\"/><line x1=\"135.0\" y1=\"77.6\" x2=\"167.6\" y2=\"243.5\" stroke=\"#000\" stroke-width=\"1.2\"/><line x1=\"135.0\" y1=\"77.6\" x2=\"75.2\" y2=\"232.6\" stroke=\"#000\" stroke-width=\"1.2\"/><line x1=\"227.5\" y1=\"210.9\" x2=\"105.1\" y2=\"155.1\" stroke=\"#000\" stroke-width=\"1.6\"/><path d=\"M 105.1 155.1 L 114.1 155.2 L 111.0 161.9 z\" fill=\"#000\"/><line x1=\"135.0\" y1=\"200.0\" x2=\"167.6\" y2=\"243.5\" stroke=\"#000\" stroke-width=\"1.6\"/><path d=\"M 167.6 243.5 L 159.8 239.1 L 165.6 234.7 z\" fill=\"#000\"/><circle cx=\"105.1\" cy=\"155.1\" r=\"2.8\" fill=\"#000\"/><text x=\"135.0\" y=\"69.6\" font-size=\"12.5\" text-anchor=\"middle\">S</text><text x=\"123.0\" y=\"212.0\" font-size=\"12.5\" text-anchor=\"middle\">A</text><text x=\"237.5\" y=\"224.9\" font-size=\"12.5\" text-anchor=\"middle\">B</text><text x=\"175.6\" y=\"257.5\" font-size=\"12.5\" text-anchor=\"middle\">C</text><text x=\"63.2\" y=\"246.6\" font-size=\"12.5\" text-anchor=\"middle\">D</text><text x=\"91.1\" y=\"153.1\" font-size=\"12.5\" text-anchor=\"middle\">M</text></svg></div>","ans":"−2","sol":"Đặt A(0; 0; 0), B(2; 0; 0), C(2; 2; 0), D(0; 2; 0), S(0; 0; 3). Trung điểm M của SD: M(0; 1; 3/2). BM = (−2; 1; 3/2), AC = (2; 2; 0). Tích vô hướng: (−2)(2) + (1)(2) + (3/2)(0) = −4 + 2 + 0 = −2.","tag":"Tích vô hướng trong hình chóp — tọa độ hóa"},{"type":"tln","q":"Một tay máy robot có gốc đặt tại gốc tọa độ O. Đầu tay máy ở vị trí M(a; b; c) với OM = 10. Góc giữa vectơ OM và trục Oz bằng 60°. Gọi N là hình chiếu của M trên mặt phẳng (Oxy) và B là hình chiếu của N trên trục Oy, biết góc NOB bằng 30°. Giá trị của biểu thức T = a + b + c bằng bao nhiêu? (kết quả làm tròn đến hàng phần mười)<div class=\"fig\"><svg width=\"340\" height=\"250\" viewBox=\"0 0 340 250\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"120.0\" y1=\"195.0\" x2=\"40.8\" y2=\"238.2\" stroke=\"#000\" stroke-width=\"1.1\"/><path d=\"M 40.8 238.2 L 46.3 231.0 L 49.8 237.5 z\" fill=\"#000\"/><text x=\"38.8\" y=\"252.2\" font-size=\"12.5\" text-anchor=\"middle\">x</text><line x1=\"120.0\" y1=\"195.0\" x2=\"242.4\" y2=\"209.4\" stroke=\"#000\" stroke-width=\"1.1\"/><path d=\"M 242.4 209.4 L 233.8 212.1 L 234.7 204.8 z\" fill=\"#000\"/><text x=\"250.4\" y=\"213.4\" font-size=\"12.5\" text-anchor=\"middle\">y</text><line x1=\"120.0\" y1=\"195.0\" x2=\"120.0\" y2=\"62.5\" stroke=\"#000\" stroke-width=\"1.1\"/><path d=\"M 120.0 62.5 L 123.7 70.7 L 116.3 70.7 z\" fill=\"#000\"/><text x=\"120.0\" y=\"56.5\" font-size=\"12.5\" text-anchor=\"middle\">z</text><text x=\"110.0\" y=\"209.0\" font-size=\"12.5\" text-anchor=\"middle\">O</text><line x1=\"120.0\" y1=\"195.0\" x2=\"170.4\" y2=\"129.0\" stroke=\"#000\" stroke-width=\"1.7\"/><line x1=\"170.4\" y1=\"129.0\" x2=\"170.4\" y2=\"225.0\" stroke=\"#000\" stroke-width=\"0.9\" stroke-dasharray=\"4 3\"/><line x1=\"120.0\" y1=\"195.0\" x2=\"170.4\" y2=\"225.0\" stroke=\"#000\" stroke-width=\"1.1\"/><line x1=\"170.4\" y1=\"225.0\" x2=\"206.7\" y2=\"205.2\" stroke=\"#000\" stroke-width=\"0.9\" stroke-dasharray=\"4 3\"/><line x1=\"170.4\" y1=\"129.0\" x2=\"120.0\" y2=\"99.0\" stroke=\"#000\" stroke-width=\"0.9\" stroke-dasharray=\"4 3\"/><circle cx=\"170.4\" cy=\"129.0\" r=\"2.8\" fill=\"#000\"/><circle cx=\"170.4\" cy=\"225.0\" r=\"2.8\" fill=\"#000\"/><circle cx=\"206.7\" cy=\"205.2\" r=\"2.8\" fill=\"#000\"/><circle cx=\"120.0\" cy=\"99.0\" r=\"2.8\" fill=\"#000\"/><text x=\"182.4\" y=\"125.0\" font-size=\"12.5\" text-anchor=\"middle\">M</text><text x=\"180.4\" y=\"239.0\" font-size=\"12.5\" text-anchor=\"middle\">N</text><text x=\"212.7\" y=\"221.2\" font-size=\"12.5\" text-anchor=\"middle\">B</text><text x=\"108.0\" y=\"103.0\" font-size=\"12.5\" text-anchor=\"middle\">C</text><text x=\"132.6\" y=\"127.5\" font-size=\"12.5\" text-anchor=\"middle\">60°</text><text x=\"142.1\" y=\"219.8\" font-size=\"12.5\" text-anchor=\"middle\">30°</text></svg></div>","ans":"16,8","sol":"Chiếu hai tầng: c = OM·cos60° = 5; ON = OM·sin60° = 5√3. Góc của ON với Oy là 30° nên b = ON·cos30° = 5√3·(√3/2) = 7,5 và a = ON·sin30° = 5√3/2 ≈ 4,33. Kiểm tra: a² + b² + c² = 18,75 + 56,25 + 25 = 100 = OM² ✓. T ≈ 4,33 + 7,5 + 5 = 16,83 → 16,8.","tag":"Tọa độ từ độ dài và hai góc — chiếu hai tầng (tay máy robot)"}]}];
+var OXYZ = null;;
+</script>
+<script>
+var letters=["A","B","C","D"];
+/* Chủ đề theo vị trí câu trong ma trận: idx 0-based */
+function topicOf(part, idx){
+  if(current && current.code==='CD-OXYZ') return 'vec';
+  if(part==='tn') return idx<5?'ham':(idx<10?'vec':'tk');
+  if(part==='ds') return idx<2?'ham':(idx===2?'vec':'tk');
+  return idx<3?'ham':'vec';
+}
+var topicClass={ham:"topic-ham",vec:"topic-vec",tk:"topic-tk"};
+var topicName={ham:"Hàm số",vec:"Vectơ & Oxyz",tk:"Thống kê"};
+
+function tagHTML(part, idx, tag){
+  var t=topicOf(part, idx);
+  var sub=tag||topicName[t];
+  return '<span class="tag '+topicClass[t]+'">'+sub+'</span>';
+}
+
+/* ---------- Lưu điểm bằng localStorage (danh sách các lần làm theo từng mã đề) ---------- */
+var SCORE_KEY='bo8de_scores_v1';
+function loadScores(){
+  try{
+    var raw=window.localStorage.getItem(SCORE_KEY);
+    if(!raw) return {};
+    var data=JSON.parse(raw);
+    return (data && typeof data==='object' && !Array.isArray(data)) ? data : {};
+  }catch(e){ return {}; }
+}
+function saveScoreRecord(rec){
+  try{
+    var all=loadScores();
+    var key=String(rec.code);
+    if(!Array.isArray(all[key])) all[key]=[];
+    all[key].push(rec);
+    window.localStorage.setItem(SCORE_KEY, JSON.stringify(all));
+    return true;
+  }catch(e){ return false; }
+}
+function fmtWhen(ts){
+  var d=new Date(ts); if(isNaN(d.getTime())) return '';
+  function p2(n){ return (n<10?'0':'')+n; }
+  return p2(d.getDate())+'/'+p2(d.getMonth()+1)+' · '+p2(d.getHours())+':'+p2(d.getMinutes());
+}
+function fmtDur(sec){
+  if(sec==null || isNaN(sec)) return '';
+  var m=Math.round(sec/60);
+  if(m<1) return 'dưới 1 phút';
+  if(m<60) return m+' phút';
+  return Math.floor(m/60)+'g '+((m%60)<10?'0':'')+(m%60)+'p';
+}
+function paintScoreInto(all, code){
+  var list=all[String(code)];
+  var el=document.getElementById('pick-score-'+code);
+  if(!el) return -1;
+  if(!Array.isArray(list) || !list.length){ el.hidden=true; el.innerHTML=''; return -1; }
+  var last=list[list.length-1], best=-1;
+  list.forEach(function(r){ if(typeof r.total==='number' && r.total>best) best=r.total; });
+  var when=last.ts?fmtWhen(last.ts):'';
+  var dur=fmtDur(last.durSec);
+  el.innerHTML='<span class="ps-line"><span><span class="ps-lab">Gần nhất</span> <b>'+fmtScore(last.total)+' / 10</b></span>'
+    +'<span><span class="ps-lab">Cao nhất</span> <b>'+fmtScore(best)+' / 10</b></span>'
+    +'<span><span class="ps-lab">Đã làm</span> <b>'+list.length+' lần</b></span></span>'
+    +'<span class="ps-line ps-when">'+(when?('Lần cuối: '+when):'')+(dur?(' · làm trong '+dur):'')+'</span>';
+  el.hidden=false;
+  return best;
+}
+function renderHomeScores(){
+  var all=loadScores();
+  var doneCount=0, bestSum=0;
+  EXAMS.forEach(function(ex){
+    var best=paintScoreInto(all, ex.code);
+    if(best>=0){ doneCount++; bestSum+=best; }
+  });
+  if(typeof OXYZ!=='undefined' && OXYZ) paintScoreInto(all, OXYZ.code);
+  var sum=document.getElementById('scoreSummary');
+  if(sum){
+    if(doneCount>0){
+      var avg=bestSum/doneCount;
+      sum.innerHTML='<span><span class="ss-lab">Đã làm</span> <b>'+doneCount+'/4 đề</b></span>'
+        +'<span><span class="ss-lab">Điểm cao nhất trung bình</span> <b>'+fmtScore(avg)+' / 10</b></span>';
+      sum.hidden=false;
+    } else { sum.hidden=true; sum.innerHTML=''; }
+  }
+}
+
+/* ---------- Màn hình chọn đề ---------- */
+var pickGrid=document.getElementById('pickGrid');
+EXAMS.forEach(function(ex, i){
+  var btn=document.createElement('button');
+  btn.type='button'; btn.className='pick';
+  var diff='';
+  for(var k=0;k<16;k++) diff+='<i class="'+(k<=i?'on':'')+'"></i>';
+  btn.innerHTML='<span class="pick-code">'+ex.code+'</span>'
+    +'<span class="pick-info"><span class="chip-level">Mức '+(i+1)+'</span><span class="pick-level">'+ex.level+'</span>'
+    +'<span class="pick-meta">12 trắc nghiệm · 4 Đúng/Sai · 6 trả lời ngắn · 90 phút</span>'
+    +'<span class="pick-score" id="pick-score-'+ex.code+'" hidden></span>'
+    +'<span class="diff" aria-hidden="true">'+diff+'</span></span>'
+    +'<span class="pick-go">Làm đề →</span>';
+  btn.addEventListener('click', function(){ openExam(i); });
+  pickGrid.appendChild(btn);
+});
+/* Thẻ chuyên đề Oxyz riêng dưới lưới đề */
+var specialGrid=document.getElementById('specialGrid');
+if(specialGrid && typeof OXYZ!=='undefined' && OXYZ){
+  var sbtn=document.createElement('button');
+  sbtn.type='button'; sbtn.className='pick';
+  sbtn.innerHTML='<span class="pick-code cd">CD-OXYZ</span>'
+    +'<span class="pick-info"><span class="chip-level">Chuyên đề</span><span class="pick-level">'+OXYZ.level+'</span>'
+    +'<span class="pick-meta">20 trắc nghiệm · 2 Đúng/Sai · 6 trả lời ngắn · 60 phút · Phần I 5đ — Phần II 2đ — Phần III 3đ</span>'
+    +'<span class="pick-score" id="pick-score-CD-OXYZ" hidden></span></span>'
+    +'<span class="pick-go">Làm chuyên đề →</span>';
+  sbtn.addEventListener('click', function(){ openSpecial(); });
+  specialGrid.appendChild(sbtn);
+}
+renderHomeScores();
+
+/* ---------- Trạng thái bài làm ---------- */
+var current=null, submitted=false, curPos=0, POS=[], resMap={}, isSpecial=false;
+var totalSec=90*60, remain=totalSec, timerId=null;
+var disp=document.getElementById('timerDisplay'), chip=document.getElementById('timerChip');
+
+function fmt(s){ var m=Math.floor(s/60), ss=s%60; return (m<10?'0':'')+m+':'+(ss<10?'0':'')+ss+'s'; }
+function paintTimer(){ disp.textContent=fmt(remain); chip.classList.toggle('warn', remain<=300); }
+function stopTimer(){ if(timerId){clearInterval(timerId); timerId=null;} chip.classList.remove('paused'); }
+function startTimer(){
+  if(timerId || submitted || !current) return;
+  chip.classList.remove('paused');
+  timerId=setInterval(function(){
+    remain--; paintTimer();
+    if(remain<=0){ remain=0; paintTimer(); stopTimer(); if(!submitted){ grade(true); } }
+  },1000);
+}
+chip.addEventListener('click',function(){
+  if(submitted || !current) return;
+  if(timerId){ stopTimer(); chip.classList.add('paused'); }
+  else startTimer();
+});
+
+function buildPOS(){
+  POS=[];
+  current.tn.forEach(function(_,i){ POS.push({part:'tn',idx:i}); });
+  current.ds.forEach(function(_,i){ POS.push({part:'ds',idx:i}); });
+  current.tln.forEach(function(_,i){ POS.push({part:'tln',idx:i}); });
+}
+function cardId(pos){ var p=POS[pos]; return (p.part==='tn'?'mc':p.part)+'-'+(p.idx+1); }
+
+function openExam(i){ startExam(EXAMS[i], false); }
+function openSpecial(){ startExam(OXYZ, true); }
+function startExam(ex, special){
+  current=ex; isSpecial=!!special; submitted=false; resMap={}; curPos=0;
+  totalSec = isSpecial ? 60*60 : 90*60;
+  stopTimer(); remain=totalSec; paintTimer();
+  document.getElementById('examTitle').textContent = isSpecial ? 'Chuyên đề Oxyz — Toán 12' : 'Đề '+current.code+' — Cuối kì I Toán 12';
+  document.getElementById('examLevel').textContent=current.level + (isSpecial ? ' · 60 phút · Tổng 10 điểm' : ' · 90 phút · Tổng 10 điểm');
+  renderExam();
+  buildPOS();
+  document.getElementById('submitBtnTop').hidden=false;
+  document.getElementById('resultBtnTop').hidden=true;
+  document.getElementById('homeWrap').hidden=true;
+  document.getElementById('resultView').hidden=true;
+  document.getElementById('examView').hidden=false;
+  window.scrollTo(0,0);
+  showQuestion(0);
+  updateProgress();
+  startTimer();
+}
+function goHome(){
+  stopTimer();
+  document.getElementById('examView').hidden=true;
+  document.getElementById('resultView').hidden=true;
+  document.getElementById('homeWrap').hidden=false;
+  renderHomeScores();
+  window.scrollTo(0,0);
+}
+document.getElementById('backBtn').addEventListener('click', goHome);
+document.getElementById('homeBtn').addEventListener('click', goHome);
+
+function renderExam(){
+  var ex=current, h='';
+  /* Phần I — trắc nghiệm */
+  h='';
+  ex.tn.forEach(function(item, idx){
+    var n=idx+1;
+    h+='<article class="qcard" id="mc-'+n+'" hidden><div class="q-top"><span class="q-badge" data-badge="mc-'+n+'">'+n+'</span><span class="q-label">CÂU '+n+'</span>'+tagHTML('tn',idx,item.tag)+'<span class="q-status" id="status-mc-'+n+'"></span></div><div class="q-body"><div class="q-text">'+item.q+'</div></div><div class="opts2">';
+    item.opts.forEach(function(o,i){
+      h+='<label class="opt2" data-mc-opt="'+n+'-'+i+'"><input type="radio" name="mc'+n+'" value="'+i+'"><span class="opt-badge">'+letters[i]+'</span><span class="opt-text">'+o+'</span></label>';
+    });
+    h+='</div><div class="solution" id="sol-mc-'+n+'"><span class="ans">Đáp án đúng: '+letters[item.ans]+'.</span> <span class="expl">'+item.sol+'</span></div></article>';
+  });
+  document.getElementById('part1').innerHTML=h;
+  /* Phần II — Đúng/Sai */
+  h='';
+  ex.ds.forEach(function(item, idx){
+    var n=idx+1;
+    h+='<article class="qcard" id="ds-'+n+'" hidden><div class="q-top"><span class="q-badge" data-badge="ds-'+n+'">'+n+'</span><span class="q-label">CÂU '+n+'</span>'+tagHTML('ds',idx,item.tag)+'<span class="q-status" id="status-ds-'+n+'"></span></div><div class="q-body"><div class="q-text">'+item.title+'</div></div>'
+      +'<div class="ds-head" aria-hidden="true"><div class="ds-cols"><span>ĐÚNG</span><span>SAI</span></div></div>';
+    item.items.forEach(function(sub,i){
+      var L="abcd"[i];
+      h+='<div class="ds-row"><p class="ds-text"><b>'+L+')</b> '+sub[0]+'</p><div class="seg">'
+        +'<label class="seg-btn" data-ds-opt="'+n+'-'+i+'-true"><input type="radio" name="ds'+n+'_'+i+'" value="true">Đúng</label>'
+        +'<label class="seg-btn" data-ds-opt="'+n+'-'+i+'-false"><input type="radio" name="ds'+n+'_'+i+'" value="false">Sai</label>'
+        +'</div></div>'
+        +'<div class="solution ds-solution" id="sol-ds-'+n+'-'+i+'"><span class="ans">'+(sub[1]?'Đúng.':'Sai.')+'</span> <span class="expl">'+sub[2]+'</span></div>';
+    });
+    h+='</article>';
+  });
+  document.getElementById('part2').innerHTML=h;
+  /* Phần III — trả lời ngắn */
+  h='';
+  ex.tln.forEach(function(item, idx){
+    var n=idx+1;
+    h+='<article class="qcard" id="tln-'+n+'" hidden><div class="q-top"><span class="q-badge" data-badge="tln-'+n+'">'+n+'</span><span class="q-label">CÂU '+n+'</span>'+tagHTML('tln',idx,item.tag)+'<span class="q-status" id="status-tln-'+n+'"></span></div><div class="q-body"><div class="q-text">'+item.q+'</div></div>'
+      +'<div class="tln-wrap"><input type="text" inputmode="decimal" autocomplete="off" id="tln-input-'+n+'" placeholder="Nhập đáp số…" maxlength="12" aria-label="Đáp số câu '+n+'"><div class="tln-hint">Chấp nhận dấu phẩy hoặc dấu chấm thập phân và số âm, ví dụ -5 hoặc 23,4.</div></div>'
+      +'<div class="solution" id="sol-tln-'+n+'"><span class="ans">Đáp án: '+item.ans+'.</span> <span class="expl">'+item.sol+'</span></div></article>';
+  });
+  document.getElementById('part3').innerHTML=h;
+  wrapTables();
+}
+
+/* Bọc bảng số liệu / BBT trong thẻ viền đứt nét như khung hình ở video mẫu */
+function wrapTables(){
+  var tabs=document.querySelectorAll('#stage table.bbt, #stage table.data');
+  Array.prototype.forEach.call(tabs, function(t){
+    var p=t.parentNode;
+    if(!p || p.classList.contains('figcard') || p.classList.contains('fig')) return;
+    var d=document.createElement('div'); d.className='figcard';
+    p.insertBefore(d,t); d.appendChild(t);
+  });
+}
+
+/* ---------- Điều hướng từng câu ---------- */
+function showQuestion(pos){
+  if(!POS.length) return;
+  curPos=Math.max(0, Math.min(POS.length-1, pos));
+  Array.prototype.forEach.call(document.querySelectorAll('#stage .qcard'), function(c){ c.hidden=true; });
+  var card=document.getElementById(cardId(curPos));
+  if(card) card.hidden=false;
+  buildPills();
+  paintNav();
+  document.getElementById('prevBtn').disabled = (curPos===0);
+  var nb=document.getElementById('nextBtn');
+  if(curPos===POS.length-1) nb.textContent = submitted ? 'Xem kết quả →' : 'Nộp bài & chấm điểm';
+  else nb.textContent='Câu tiếp →';
+  window.scrollTo(0,0);
+}
+function buildPills(){
+  var part=POS[curPos].part, row=document.getElementById('pillRow'), h='';
+  POS.forEach(function(p, pos){
+    if(p.part!==part) return;
+    h+='<button type="button" class="pill-q" data-pos="'+pos+'" aria-label="Tới câu '+(p.idx+1)+'">'+(p.idx+1)+'</button>';
+  });
+  row.innerHTML=h;
+  Array.prototype.forEach.call(row.querySelectorAll('.pill-q'), function(b){
+    b.addEventListener('click', function(){ showQuestion(parseInt(b.getAttribute('data-pos'),10)); });
+  });
+}
+document.getElementById('prevBtn').addEventListener('click', function(){ showQuestion(curPos-1); });
+document.getElementById('nextBtn').addEventListener('click', function(){
+  if(curPos===POS.length-1){ if(submitted) showResults(); else grade(false); }
+  else showQuestion(curPos+1);
+});
+Array.prototype.forEach.call(document.querySelectorAll('#partTabs .ptab'), function(t){
+  t.addEventListener('click', function(){
+    var part=t.getAttribute('data-part');
+    for(var i=0;i<POS.length;i++){ if(POS[i].part===part){ showQuestion(i); return; } }
+  });
+});
+
+/* ---------- Tiến độ + trạng thái ---------- */
+function questionAnswered(p){
+  if(p.part==='tn') return !!document.querySelector('input[name="mc'+(p.idx+1)+'"]:checked');
+  if(p.part==='tln'){ var el=document.getElementById('tln-input-'+(p.idx+1)); return !!(el && el.value.trim()!==''); }
+  for(var i=0;i<4;i++){ if(!document.querySelector('input[name="ds'+(p.idx+1)+'_'+i+'"]:checked')) return false; }
+  return true;
+}
+function partCounts(){
+  var c={tn:0,ds:0,tln:0}, tot={tn:12,ds:16,tln:6};
+  if(!current) return {c:c,tot:tot};
+  tot={tn:current.tn.length, ds:current.ds.length*4, tln:current.tln.length};
+  current.tn.forEach(function(_,idx){ if(document.querySelector('input[name="mc'+(idx+1)+'"]:checked')) c.tn++; });
+  current.ds.forEach(function(_,idx){ for(var i=0;i<4;i++){ if(document.querySelector('input[name="ds'+(idx+1)+'_'+i+'"]:checked')) c.ds++; } });
+  current.tln.forEach(function(_,idx){ var el=document.getElementById('tln-input-'+(idx+1)); if(el && el.value.trim()!=='') c.tln++; });
+  return {c:c,tot:tot};
+}
+function paintSelections(){
+  Array.prototype.forEach.call(document.querySelectorAll('#stage .opt2, #stage .seg-btn'), function(lab){
+    var inp=lab.querySelector('input');
+    lab.classList.toggle('sel', !!(inp && inp.checked));
+  });
+}
+function paintNav(){
+  if(!current || !POS.length) return;
+  var pc=partCounts();
+  ['tn','ds','tln'].forEach(function(part){
+    document.getElementById('cnt-'+part).textContent=pc.c[part]+'/'+pc.tot[part];
+    document.getElementById('bar-'+part).style.width=(pc.tot[part]? pc.c[part]/pc.tot[part]*100 : 0)+'%';
+  });
+  var curPart=POS[curPos].part;
+  Array.prototype.forEach.call(document.querySelectorAll('#partTabs .ptab'), function(t){
+    t.classList.toggle('active', t.getAttribute('data-part')===curPart);
+  });
+  /* Huy hiệu số câu + pill: đã làm -> xanh; sau nộp -> xanh/đỏ theo kết quả */
+  POS.forEach(function(p, pos){
+    var id=cardId(pos), res=resMap[id];
+    var badge=document.querySelector('[data-badge="'+id+'"]');
+    if(badge){
+      badge.classList.remove('done','ok','no','part');
+      if(res) badge.classList.add(res);
+      else if(questionAnswered(p)) badge.classList.add('done');
+    }
+    if(p.part===curPart){
+      var pill=document.querySelector('.pill-q[data-pos="'+pos+'"]');
+      if(pill){
+        pill.classList.remove('done','ok','no','part','cur');
+        if(pos===curPos) pill.classList.add('cur');
+        if(res) pill.classList.add(res);
+        else if(questionAnswered(p)) pill.classList.add('done');
+      }
+    }
+  });
+}
+function updateProgress(){ paintSelections(); paintNav(); }
+document.getElementById('examForm').addEventListener('change', updateProgress);
+document.getElementById('examForm').addEventListener('input', updateProgress);
+
+/* ---------- Chấm điểm (thang Sở, giữ nguyên) ---------- */
+function fmtScore(x){ return (Math.round(x*100)/100).toString().replace('.',','); }
+var DS_SCALE=[0,0.1,0.25,0.5,1.0];
+
+function setStatus(id, cls, txt){
+  var st=document.getElementById('status-'+id);
+  if(!st) return;
+  st.className='q-status show '+cls;
+  st.textContent=txt;
+}
+
+function grade(auto){
+  if(submitted || !current) return; submitted=true; stopTimer();
+  var ex=current;
+  var p1=0,p2=0,p3=0, sHam=0,sVec=0,sTk=0;
+  function addTopic(topic,pts){ if(topic==='ham')sHam+=pts; else if(topic==='vec')sVec+=pts; else sTk+=pts; }
+
+  ex.tn.forEach(function(it, idx){
+    var n=idx+1;
+    var sel=document.querySelector('input[name="mc'+n+'"]:checked');
+    var val=sel?parseInt(sel.value,10):-1;
+    var ok=(val===it.ans), pts=ok?0.25:0; p1+=pts; addTopic(topicOf('tn',idx),pts);
+    resMap['mc-'+n]= ok?'ok':'no';
+    Array.prototype.forEach.call(document.querySelectorAll('[data-mc-opt^="'+n+'-"]'), function(lab){
+      var oi=parseInt(lab.getAttribute('data-mc-opt').split('-')[1],10);
+      if(oi===it.ans && val!==it.ans) lab.classList.add('is-missed');
+      else if(oi===it.ans) lab.classList.add('is-correct');
+      else if(oi===val) lab.classList.add('is-wrong');
+      else lab.classList.add('dim');
+    });
+    setStatus('mc-'+n, ok?'ok':'no', ok?'TRẢ LỜI ĐÚNG':'TRẢ LỜI SAI');
+    document.getElementById('sol-mc-'+n).classList.add('show');
+  });
+
+  ex.ds.forEach(function(it, idx){
+    var n=idx+1, correctCount=0;
+    it.items.forEach(function(sub,i){
+      var sel=document.querySelector('input[name="ds'+n+'_'+i+'"]:checked');
+      var val=sel?sel.value:null;
+      var userAns=(val==='true');
+      var ok=(val!==null && userAns===sub[1]); if(ok) correctCount++;
+      Array.prototype.forEach.call(document.querySelectorAll('[data-ds-opt^="'+n+'-'+i+'-"]'), function(lab){
+        var isTrue=lab.getAttribute('data-ds-opt').slice(-4)==='true';
+        if(ok && isTrue===userAns) lab.classList.add('is-correct');
+        else if(!ok && val!==null && isTrue===userAns) lab.classList.add('is-wrong');
+        else if(!ok && isTrue===sub[1]) lab.classList.add('is-correct');
+      });
+      document.getElementById('sol-ds-'+n+'-'+i).classList.add('show');
+    });
+    var pts=DS_SCALE[correctCount]; p2+=pts; addTopic(topicOf('ds',idx),pts);
+    resMap['ds-'+n]= correctCount===4?'ok':(correctCount===0?'no':'part');
+    if(correctCount===4) setStatus('ds-'+n,'ok','TRẢ LỜI ĐÚNG · +'+fmtScore(pts)+'đ');
+    else if(correctCount===0) setStatus('ds-'+n,'no','TRẢ LỜI SAI · +0đ');
+    else setStatus('ds-'+n,'part','ĐÚNG '+correctCount+'/4 Ý · +'+fmtScore(pts)+'đ');
+  });
+
+  ex.tln.forEach(function(it, idx){
+    var n=idx+1;
+    var el=document.getElementById('tln-input-'+n);
+    var raw=(el.value||'').trim().replace(/\s/g,'').replace(',','.');
+    var num=parseFloat(raw);
+    var target=parseFloat(String(it.ans).replace(',','.'));
+    var ok=(raw!=='' && !isNaN(num) && !isNaN(target) && Math.abs(num-target)<0.01);
+    var pts=ok?0.5:0; p3+=pts; addTopic(topicOf('tln',idx),pts);
+    el.classList.add(ok?'correct':'wrong');
+    resMap['tln-'+n]= ok?'ok':'no';
+    setStatus('tln-'+n, ok?'ok':'no', ok?'TRẢ LỜI ĐÚNG':'TRẢ LỜI SAI');
+    document.getElementById('sol-tln-'+n).classList.add('show');
+  });
+
+  /* Khóa bài ở chế độ xem lại */
+  Array.prototype.forEach.call(document.querySelectorAll('#examForm input'), function(inp){ inp.disabled=true; });
+
+  var total=p1+p2+p3;
+  document.getElementById('totalScore').textContent=fmtScore(total);
+  var topicGrid=document.getElementById('topicGrid');
+  if(isSpecial){
+    if(topicGrid) topicGrid.style.display='none';
+    document.getElementById('scoreP1').textContent=fmtScore(p1)+' / 5,0';
+    document.getElementById('scoreP2').textContent=fmtScore(p2)+' / 2,0';
+    document.getElementById('scoreP3').textContent=fmtScore(p3)+' / 3,0';
+  } else {
+    if(topicGrid) topicGrid.style.display='';
+    document.getElementById('scoreHam').textContent=fmtScore(sHam)+' / 4,75';
+    document.getElementById('scoreVec').textContent=fmtScore(sVec)+' / 3,75';
+    document.getElementById('scoreTk').textContent=fmtScore(sTk)+' / 1,50';
+    document.getElementById('barHam').style.width=(sHam/4.75*100)+'%';
+    document.getElementById('barVec').style.width=(sVec/3.75*100)+'%';
+    document.getElementById('barTk').style.width=(sTk/1.5*100)+'%';
+    document.getElementById('scoreP1').textContent=fmtScore(p1)+' / 3,0';
+    document.getElementById('scoreP2').textContent=fmtScore(p2)+' / 4,0';
+    document.getElementById('scoreP3').textContent=fmtScore(p3)+' / 3,0';
+  }
+  var v=document.getElementById('verdict');
+  if(auto) v.textContent='Hết giờ — bài đã tự nộp.';
+  else if(isSpecial) v.textContent = total>=8?'Rất tốt — nắm chắc vectơ và hệ tọa độ Oxyz.': total>=6.5?'Khá — xem lại các câu sai trong chuyên đề.': total>=5?'Đạt mức trung bình — ôn lại các ý Đúng/Sai và câu trả lời ngắn bị sai.':'Cần ôn lại nền vectơ — bắt đầu từ các câu Biết bị sai.';
+  else v.textContent = total>=8?'Rất tốt — nắm chắc cấu trúc đề năm nay.': total>=6.5?'Khá — xem lại các câu sai theo chủ đề.': total>=5?'Đạt mức trung bình — ưu tiên vá phần Thống kê và các câu sai.':'Cần ôn lại nền — bắt đầu từ các câu Biết bị sai.';
+  var savedOk=saveScoreRecord({
+    code: ex.code,
+    total: Math.round(total*100)/100,
+    p1: Math.round(p1*100)/100,
+    p2: Math.round(p2*100)/100,
+    p3: Math.round(p3*100)/100,
+    ham: Math.round(sHam*100)/100,
+    vec: Math.round(sVec*100)/100,
+    tk: Math.round(sTk*100)/100,
+    ts: Date.now(),
+    durSec: Math.max(0, totalSec-remain),
+    auto: !!auto
+  });
+  var sn=document.getElementById('savedNote'); if(sn) sn.hidden=!savedOk;
+  document.getElementById('submitBtnTop').hidden=true;
+  document.getElementById('resultBtnTop').hidden=false;
+  paintNav();
+  showResults();
+}
+
+function showResults(){
+  document.getElementById('examView').hidden=true;
+  document.getElementById('resultView').hidden=false;
+  window.scrollTo(0,0);
+}
+document.getElementById('resultBtnTop').addEventListener('click', showResults);
+document.getElementById('submitBtnTop').addEventListener('click', function(){ grade(false); });
+document.getElementById('reviewBtn').addEventListener('click', function(){
+  document.getElementById('resultView').hidden=true;
+  document.getElementById('examView').hidden=false;
+  showQuestion(curPos);
+});
+document.getElementById('examForm').addEventListener('submit', function(e){ e.preventDefault(); if(!submitted) grade(false); });
+
+/* ---------- Gạt sáng / tối: mặc định theo cài đặt máy (đặt ở <head>),
+   bấm nút để đổi bất kể máy; lựa chọn giữ trong phiên bằng biến JS ---------- */
+var curTheme=document.documentElement.getAttribute('data-theme')||'light';
+function paintThemeBtns(){
+  Array.prototype.forEach.call(document.querySelectorAll('.theme-toggle'), function(b){
+    b.setAttribute('aria-pressed', curTheme==='dark'?'true':'false');
+    b.title = curTheme==='dark' ? 'Đang ở chế độ tối — bấm để chuyển sang sáng' : 'Đang ở chế độ sáng — bấm để chuyển sang tối';
+  });
+}
+Array.prototype.forEach.call(document.querySelectorAll('.theme-toggle'), function(b){
+  b.addEventListener('click', function(){
+    curTheme = curTheme==='dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', curTheme);
+    paintThemeBtns();
+  });
+});
+paintThemeBtns();
+paintTimer();
+</script>
+</body>
+</html>
